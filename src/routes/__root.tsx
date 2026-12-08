@@ -118,7 +118,7 @@ export const Route = createRootRoute({
               applicationCategory: 'EducationApplication',
               operatingSystem: 'Web',
               datePublished: '2026-01-15',
-              dateModified: '2026-12-01',
+              dateModified: '2026-12-08',
               author: { '@id': 'https://thecalcpro.com/#organization' },
               publisher: { '@id': 'https://thecalcpro.com/#organization' },
               offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
