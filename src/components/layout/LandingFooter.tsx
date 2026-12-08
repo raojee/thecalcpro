@@ -114,8 +114,8 @@ export default function LandingFooter() {
               </a>
             </div>
 
-            {/* Product Hunt Featured Badge */}
-            <div className="pt-2">
+            {/* Featured Badges */}
+            <div className="pt-2 flex flex-col items-start gap-3">
               <a
                 href="https://www.producthunt.com/products/thecalcpro?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-thecalcpro"
                 target="_blank"
@@ -128,6 +128,21 @@ export default function LandingFooter() {
                   height="54"
                   loading="lazy"
                   src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1318142&theme=dark&t=1794787735037"
+                />
+              </a>
+
+              <a
+                href="https://launchstag.com/p/thecalcpro"
+                target="_blank"
+                rel="noopener"
+                className="inline-block transition-transform duration-200 hover:scale-[1.02]"
+              >
+                <img
+                  src="https://launchstag.com/badge-light.svg"
+                  alt="Featured on Launchstag"
+                  width="198"
+                  height="62"
+                  loading="lazy"
                 />
               </a>
             </div>
