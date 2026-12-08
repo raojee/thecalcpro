@@ -5,16 +5,16 @@ import FAQSection from '../components/ui/FAQSection'
 export const Route = createFileRoute('/calculus')({
   head: () => ({
     meta: [
-      { title: 'Calculus Solver — Free Step-by-Step Calculator | TheCalcPro' },
+      { title: 'Calculus Solver — Derivatives, Integrals & Limits (Free)' },
       {
         name: 'description',
         content:
-          'Free online Calculus Solver with step-by-step solutions for derivatives, definite integrals and limits. Get instant results right in your browser.',
+          'Free online Calculus Solver & Derivative Calculator with step-by-step solutions for f′(x) derivatives, definite integrals ∫f(x)dx, and limits in your browser.',
       },
-      { property: 'og:title', content: 'Calculus Solver — Free Step-by-Step Calculator | TheCalcPro' },
-      { property: 'og:description', content: 'Free online Calculus Solver with step-by-step solutions for derivatives, definite integrals and limits. Get instant results right in your browser.' },
-      { name: 'twitter:title', content: 'Calculus Solver — Free Step-by-Step Calculator | TheCalcPro' },
-      { name: 'twitter:description', content: 'Free online Calculus Solver with step-by-step solutions for derivatives, definite integrals and limits. Get instant results right in your browser.' },
+      { property: 'og:title', content: 'Calculus Solver — Derivatives, Integrals & Limits (Free) | TheCalcPro' },
+      { property: 'og:description', content: 'Free online Calculus Solver & Derivative Calculator with step-by-step solutions for f′(x) derivatives, definite integrals ∫f(x)dx, and limits in your browser.' },
+      { name: 'twitter:title', content: 'Calculus Solver — Derivatives, Integrals & Limits (Free) | TheCalcPro' },
+      { name: 'twitter:description', content: 'Free online Calculus Solver & Derivative Calculator with step-by-step solutions for f′(x) derivatives, definite integrals ∫f(x)dx, and limits in your browser.' },
       { property: 'og:url', content: 'https://thecalcpro.com/calculus' },
       { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' },
     ],
@@ -104,10 +104,10 @@ function CalculusPage() {
 
       <div className="mb-8">
         <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>
-          Calculus Solver — Step-by-Step Calculator
+          Calculus Solver &amp; Derivative Calculator with Steps
         </h1>
         <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-          Free online calculus solver for symbolic derivatives, definite integrals, and limits — enter any function f(x) to get instant step-by-step solutions.
+          Free online calculus solver for symbolic derivatives f′(x), definite integrals ∫f(x)dx, and limits — enter any function to get instant step-by-step solutions.
         </p>
       </div>
       <CalculusSolver />

@@ -1,17 +1,22 @@
-import { useState } from 'react'
-import { matrix, add, multiply, det, inv, transpose } from 'mathjs'
+import { useState, useEffect } from 'react'
+import { matrix, add, multiply, det, inv, transpose, eigs } from 'mathjs'
 
-export default function MatrixCalculator() {
+export default function MatrixCalculator({ initialOp = 'multiply' }: { initialOp?: string } = {}) {
   const [size, setSize] = useState(2)
-  const [matrixA, setMatrixA] = useState<number[][]>([[1, 2], [3, 4]])
+  const [matrixA, setMatrixA] = useState<number[][]>([[4, 1], [2, 3]])
   const [matrixB, setMatrixB] = useState<number[][]>([[5, 6], [7, 8]])
   const [result, setResult] = useState<any>(null)
-  const [op, setOp] = useState<string>('multiply')
+  const [op, setOp] = useState<string>(initialOp)
+
+  useEffect(() => {
+    setOp(initialOp)
+    setResult(null)
+  }, [initialOp])
 
   const updateSize = (newSize: number) => {
     setSize(newSize)
-    const newA = Array(newSize).fill(0).map(() => Array(newSize).fill(0))
-    const newB = Array(newSize).fill(0).map(() => Array(newSize).fill(0))
+    const newA = Array(newSize).fill(0).map((_, r) => Array(newSize).fill(0).map((__, c) => (r === c ? 2 : 1)))
+    const newB = Array(newSize).fill(0).map((_, r) => Array(newSize).fill(0).map((__, c) => (r === c ? 1 : 0)))
     setMatrixA(newA)
     setMatrixB(newB)
     setResult(null)
@@ -21,14 +26,21 @@ export default function MatrixCalculator() {
     try {
       const A = matrix(matrixA)
       const B = matrix(matrixB)
-      let res
+      let res: any
       if (op === 'add') res = add(A, B)
       else if (op === 'multiply') res = multiply(A, B)
       else if (op === 'detA') res = det(A)
       else if (op === 'detB') res = det(B)
       else if (op === 'invA') res = inv(A)
       else if (op === 'transposeA') res = transpose(A)
-      
+      else if (op === 'eigenA') {
+        const eigRes = eigs(A)
+        const vals = Array.isArray(eigRes.values)
+          ? eigRes.values
+          : (eigRes.values as any).toArray()
+        res = `λ = ${vals.map((v: any) => (typeof v === 'number' ? parseFloat(v.toPrecision(6)) : String(v))).join(',  ')}`
+      }
+
       setResult(res)
     } catch (e) {
       setResult('Error')
@@ -71,6 +83,7 @@ export default function MatrixCalculator() {
             <option value="detA">Determinant(A)</option>
             <option value="transposeA">Transpose(A)</option>
             <option value="invA">Inverse(A)</option>
+            <option value="eigenA">Eigenvalues(A)</option>
           </select>
         </div>
 
@@ -95,7 +108,9 @@ export default function MatrixCalculator() {
              {typeof result === 'number' ? (
                 <div className="text-3xl font-bold font-mono" style={{ color: 'var(--amber)' }}>{parseFloat(result.toPrecision(8))}</div>
              ) : result === 'Error' ? (
-                <div className="text-red-400 font-mono">Error: Invalid Matrix Operation</div>
+                <div className="text-red-400 font-mono">Error: Singular or Non-Diagonalizable Matrix</div>
+             ) : typeof result === 'string' ? (
+                <div className="text-2xl font-bold font-mono" style={{ color: 'var(--amber)' }}>{result}</div>
              ) : (
                 <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${result.size()[1]}, 1fr)` }}>
                    {result.toArray().map((row: any[], i: number) => row.map((val: any, j: number) => (

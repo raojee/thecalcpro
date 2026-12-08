@@ -11,36 +11,36 @@ export const Route = createRootRoute({
   head: (ctx) => {
     // Derive the active pathname from the deepest (leaf) match
     const pathname = ctx.matches[ctx.matches.length - 1]?.pathname ?? '/'
-    // Guard: never emit unresolved route patterns (containing $) as canonical URLs
-    const resolvedPath = pathname.includes('$') ? '/' : pathname
-    const canonicalUrl = `https://thecalcpro.com${resolvedPath === '/' ? '' : resolvedPath}`
+    // Guard: never emit unresolved route patterns (containing $) or trailing slashes as canonical URLs
+    const cleanPath = pathname.includes('$') ? '/' : (pathname.replace(/\/+$/, '') || '/')
+    const canonicalUrl = `https://thecalcpro.com${cleanPath === '/' ? '' : cleanPath}`
 
     return ({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'TheCalcPro — Free Online Math Solver & Calculator Platform' },
+      { title: 'TheCalcPro (Calc Solver Pro) — Free Online Math Solver' },
       {
         name: 'description',
         content:
-          'TheCalcPro is a free online math solver with a Calculus Solver, Algebra Solver, Scientific Calculator, Graphing and Matrix tools — all step by step.',
+          'TheCalcPro (Calc Solver Pro) is a free online math solver with step-by-step Calculus Solver, Algebra Solver, Scientific Calculator, Graphing & Matrix tools.',
       },
-      { property: 'og:title', content: 'TheCalcPro — Free Online Math Solver & Calculator Platform' },
+      { property: 'og:title', content: 'TheCalcPro (Calc Solver Pro) — Free Online Math Solver' },
       { property: 'og:site_name', content: 'TheCalcPro' },
-      { property: 'og:description', content: 'Free all-in-one math platform. Algebra, Calculus, Trigonometry, Graphing, Matrix and more with step-by-step solutions.' },
+      { property: 'og:description', content: 'TheCalcPro (Calc Solver Pro) — Free all-in-one online math solver. Algebra, Calculus, Trigonometry, Graphing, Matrix and 60+ step-by-step calculators.' },
       { property: 'og:type', content: 'website' },
       { property: 'og:url', content: 'https://thecalcpro.com' },
       { property: 'og:image', content: 'https://thecalcpro.com/og-image.jpg' },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
       { property: 'og:image:type', content: 'image/jpeg' },
-      { property: 'og:image:alt', content: 'TheCalcPro — Free Online Math Solver & Calculators' },
+      { property: 'og:image:alt', content: 'TheCalcPro (Calc Solver Pro) — Free Online Math Solver & Calculators' },
       { property: 'og:locale', content: 'en_US' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:image', content: 'https://thecalcpro.com/og-image.jpg' },
-      { name: 'twitter:image:alt', content: 'TheCalcPro — Free Online Math Solver & Calculators' },
-      { name: 'twitter:title', content: 'TheCalcPro — Free Online Math Solver & Calculator Platform' },
-      { name: 'twitter:description', content: 'Free all-in-one math platform. Algebra, Calculus, Trigonometry, Graphing, Matrix and more with step-by-step solutions.' },
+      { name: 'twitter:image:alt', content: 'TheCalcPro (Calc Solver Pro) — Free Online Math Solver & Calculators' },
+      { name: 'twitter:title', content: 'TheCalcPro (Calc Solver Pro) — Free Online Math Solver' },
+      { name: 'twitter:description', content: 'TheCalcPro (Calc Solver Pro) — Free all-in-one online math solver. Algebra, Calculus, Trigonometry, Graphing, Matrix and 60+ step-by-step calculators.' },
       { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' },
       { name: 'msvalidate.01', content: 'DDD20F71367DCDDBDF2E4AA3D57271B7' },
       { name: 'theme-color', content: '#ff9d2e' },

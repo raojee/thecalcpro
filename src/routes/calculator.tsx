@@ -5,21 +5,21 @@ import FAQSection from '../components/ui/FAQSection'
 export const Route = createFileRoute('/calculator')({
   head: () => ({
     meta: [
-      { title: 'Online Calculator & Math Solver (Free) — PEMDAS & History' },
+      { title: 'Free Online Calculator & Calc Solver — Basic & PEMDAS' },
       {
         name: 'description',
         content:
-          'Free Online Calculator & Calc Solver Pro for fast arithmetic, PEMDAS order of operations, percentages, and calculation history tape with keyboard shortcuts.',
+          'Free Online Calculator & Calc Solver Pro for instant arithmetic, PEMDAS order of operations, percentages, keyboard shortcuts, and calculation history tape.',
       },
       {
         name: 'keywords',
         content:
-          'online calculator, calc solver pro, solve calc pro, basic calculator, standard calculator, pemdas calculator, calc calculator, free calculator, math solver',
+          'online calculator, calc solver, calc solver pro, solve calc pro, calc solver online, calculator solver, basic calculator, pemdas calculator, free calculator',
       },
-      { property: 'og:title', content: 'Online Calculator & Math Solver (Free) — PEMDAS & History | TheCalcPro' },
-      { property: 'og:description', content: 'Free Online Calculator & Calc Solver Pro for fast arithmetic, PEMDAS order of operations, percentages, and calculation history tape with keyboard shortcuts.' },
-      { name: 'twitter:title', content: 'Online Calculator & Math Solver (Free) — PEMDAS & History | TheCalcPro' },
-      { name: 'twitter:description', content: 'Free Online Calculator & Calc Solver Pro for fast arithmetic, PEMDAS order of operations, percentages, and calculation history tape with keyboard shortcuts.' },
+      { property: 'og:title', content: 'Free Online Calculator & Calc Solver — Basic & PEMDAS | TheCalcPro' },
+      { property: 'og:description', content: 'Free Online Calculator & Calc Solver Pro for instant arithmetic, PEMDAS order of operations, percentages, keyboard shortcuts, and calculation history tape.' },
+      { name: 'twitter:title', content: 'Free Online Calculator & Calc Solver — Basic & PEMDAS | TheCalcPro' },
+      { name: 'twitter:description', content: 'Free Online Calculator & Calc Solver Pro for instant arithmetic, PEMDAS order of operations, percentages, keyboard shortcuts, and calculation history tape.' },
       { property: 'og:url', content: 'https://thecalcpro.com/calculator' },
       { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' },
     ],

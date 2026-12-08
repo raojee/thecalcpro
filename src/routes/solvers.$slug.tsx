@@ -7,12 +7,16 @@ import { useState } from 'react'
 import AdSlot from '../components/ui/AdSlot'
 import { buildSolverSchema, serializeJsonLd } from '../utils/solverSchema'
 
-// Lazy load heavy engine modules for optimal tree-shaking
-import GeometrySolver from '../components/GeometrySolver'
+// Solver engine modules
+import GeometrySolver, { type Shape } from '../components/GeometrySolver'
 import StatisticsCalculator from '../components/StatisticsCalculator'
 import GraphPlotter from '../components/GraphPlotter'
 import CalculusSolver from '../components/CalculusSolver'
 import AlgebraSolver from '../components/AlgebraSolver'
+import MatrixCalculator from '../components/MatrixCalculator'
+import PercentageCalculator from '../components/PercentageCalculator'
+import EquationSolver from '../components/EquationSolver'
+import ScientificCalculator from '../components/ScientificCalculator'
 import SolarPanelCalculator from '../components/SolarPanelCalculator'
 import ElectricLoadCalculator from '../components/ElectricLoadCalculator'
 import ConcreteSlabCalculator from '../components/ConcreteSlabCalculator'
@@ -22,6 +26,31 @@ import SleepCalculator from '../components/SleepCalculator'
 import FIRECalculator from '../components/FIRECalculator'
 import Dnd5eHpCalculator from '../components/Dnd5eHpCalculator'
 
+const SEO_TITLE_OVERRIDES: Record<string, string> = {
+  'pyramid-volume-calculator': 'Pyramid Volume Formula & Calculator (V = ⅓Bh) — Free',
+  'relative-standard-deviation-calculator': 'RSD Calculator & Formula (%RSD = s/x̄ × 100) — Free',
+  'derivative-calculator': 'Derivative Calculator with Steps (d/dx Solver) — Free',
+  'definite-integral-calculator': 'Definite Integral Calculator with Steps (Free Online)',
+  'limit-calculator': 'Limit Calculator with Steps — Calculus lim(x→c) Solver',
+  'sleep-calculator': 'Sleep Calculator — Optimal 90-Min Wake & Bedtime Finder',
+  'mean-median-mode-calculator': 'Mean, Median, Mode & Range Calculator (Free Online)',
+  't-test-calculator': "Student's T-Test & P-Value Calculator (Free Online)",
+  'quadratic-equation-solver': 'Quadratic Equation Solver (ax² + bx + c = 0) — Steps',
+}
+
+const GEOMETRY_SLUG_MAP: Record<string, Shape> = {
+  'pyramid-volume-calculator': 'pyramid',
+  'cylinder-volume-calculator': 'cylinder',
+  'volume-oblique-cylinder': 'cylinder',
+  'sphere-volume-calculator': 'sphere',
+  'cone-volume-calculator': 'cone',
+  'rectangular-prism-volume-calculator': 'prism',
+  'surface-area-triangular-prism': 'triprism',
+  'triangle-area-calculator': 'triangle',
+  'trapezoid-area-calculator': 'trapezoid',
+  'sector-area-calculator': 'sector',
+}
+
 export const Route = createFileRoute('/solvers/$slug')({
   loader: ({ params }) => {
     const data = solversData.find(s => s.slug === params.slug)
@@ -30,10 +59,13 @@ export const Route = createFileRoute('/solvers/$slug')({
   },
   head: ({ loaderData }) => {
     const baseTitle = loaderData?.title || 'Math Solver'
-    // Keep <title> concise (<= 60 chars) so Google never truncates it
-    const fullTitle = baseTitle.length <= 36
-      ? `${baseTitle} (Free) — Step-by-Step`
-      : `${baseTitle} (Free Online)`
+    const slug = loaderData?.slug || ''
+    // Keep <title> concise (<= 58 chars) and query-matched so Google never truncates it
+    const fullTitle =
+      SEO_TITLE_OVERRIDES[slug] ||
+      (baseTitle.length <= 36
+        ? `${baseTitle} (Free) — Step-by-Step`
+        : `${baseTitle} (Free Online)`)
     return {
       meta: [
         { title: fullTitle },
@@ -93,8 +125,7 @@ function SolverPageComponent() {
   }
 
   // Unified @graph JSON-LD (WebPage + WebApplication/MathSolver + HowTo + Breadcrumb)
-  const hasEngine = solver.type !== 'matrix' // matrix slugs currently render "Coming Soon"
-  const solverGraphSchema = buildSolverSchema(solver, { hasEngine })
+  const solverGraphSchema = buildSolverSchema(solver, { hasEngine: true })
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -114,37 +145,63 @@ function SolverPageComponent() {
     .filter(s => s.slug !== solver.slug && (s.category === solver.category || s.type === solver.type))
     .slice(0, 8)
   const renderSolver = () => {
-    return (() => {
-      switch (solver.type) {
-        case 'geometry': return <GeometrySolver />
-        case 'statistics': return <StatisticsCalculator />
-        case 'grapher': return <GraphPlotter />
-        case 'calculus': return <CalculusSolver />
-        case 'algebra': return <AlgebraSolver />
-        case 'utility': {
-          switch (solver.slug) {
-            case 'solar-panel-calculator':    return <SolarPanelCalculator />
-            case 'electric-load-calculator':  return <ElectricLoadCalculator />
-            case 'concrete-slab-calculator':  return <ConcreteSlabCalculator />
-            case 'cash-on-cash-calculator':   return <CashOnCashCalculator />
-            case 'tdee-calculator':           return <TDEECalculator />
-            case 'sleep-calculator':          return <SleepCalculator />
-            case 'fire-calculator':           return <FIRECalculator />
-            case 'dnd-5e-hp-calculator':      return <Dnd5eHpCalculator />
-            default: return null
-          }
-        }
-        default: return (
-          <div className="py-24 text-center glass rounded-[2.5rem] flex flex-col items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl glass-amber flex items-center justify-center mb-2">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--amber)' }}><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-            </div>
-             <p className="text-sm font-black uppercase tracking-widest" style={{ color: 'var(--amber)' }}>Coming Soon</p>
-             <p className="text-xs max-w-sm" style={{ color: 'var(--text-muted)' }}>This solver is currently being built. Check back soon for the full interactive experience.</p>
-          </div>
+    switch (solver.type) {
+      case 'geometry':
+        return <GeometrySolver initialShape={GEOMETRY_SLUG_MAP[solver.slug] || 'pyramid'} />
+      case 'statistics':
+        return (
+          <StatisticsCalculator
+            focusMetric={solver.slug === 'relative-standard-deviation-calculator' ? 'rsd' : undefined}
+          />
         )
+      case 'grapher':
+        return <GraphPlotter />
+      case 'calculus': {
+        const calcMode =
+          solver.slug === 'definite-integral-calculator' || solver.slug === 'simpsons-rule-calculator'
+            ? 'integral'
+            : solver.slug === 'limit-calculator'
+              ? 'limit'
+              : 'derivative'
+        return <CalculusSolver initialMode={calcMode} />
       }
-    })()
+      case 'matrix':
+        return (
+          <MatrixCalculator
+            initialOp={solver.slug === 'eigenvalue-calculator' ? 'eigenA' : 'invA'}
+          />
+        )
+      case 'algebra': {
+        if (solver.slug === 'percentage-change-calculator' || solver.slug === 'percentage-difference-calculator') {
+          return <PercentageCalculator />
+        }
+        if (solver.slug === 'system-of-equations-solver') {
+          return <EquationSolver initialType="system" />
+        }
+        if (solver.slug === 'compound-interest-calculator' || solver.slug === 'simple-interest-calculator') {
+          return <FIRECalculator />
+        }
+        if (solver.slug === 'logarithm-calculator' || solver.slug === 'exponent-calculator') {
+          return <ScientificCalculator />
+        }
+        return <AlgebraSolver />
+      }
+      case 'utility': {
+        switch (solver.slug) {
+          case 'solar-panel-calculator':    return <SolarPanelCalculator />
+          case 'electric-load-calculator':  return <ElectricLoadCalculator />
+          case 'concrete-slab-calculator':  return <ConcreteSlabCalculator />
+          case 'cash-on-cash-calculator':   return <CashOnCashCalculator />
+          case 'tdee-calculator':           return <TDEECalculator />
+          case 'sleep-calculator':          return <SleepCalculator />
+          case 'fire-calculator':           return <FIRECalculator />
+          case 'dnd-5e-hp-calculator':      return <Dnd5eHpCalculator />
+          default: return <AlgebraSolver />
+        }
+      }
+      default:
+        return <AlgebraSolver />
+    }
   }
 
   return (

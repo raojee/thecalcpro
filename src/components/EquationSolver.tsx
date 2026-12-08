@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { lusolve, matrix } from 'mathjs'
 import StepByStep from './ui/StepByStep'
 
@@ -8,11 +8,18 @@ interface SolveResult {
   steps: { label: string; expression: string; explanation: string }[]
 }
 
-export default function EquationSolver() {
-  const [type, setType] = useState<'linear' | 'system' | 'quadratic'>('linear')
-  const [inputs, setInputs] = useState<string[]>(['', ''])
+export default function EquationSolver({ initialType = 'linear' }: { initialType?: 'linear' | 'system' | 'quadratic' } = {}) {
+  const [type, setType] = useState<'linear' | 'system' | 'quadratic'>(initialType)
+  const [inputs, setInputs] = useState<string[]>(initialType === 'system' ? ['2x + y = 10', 'x - y = 2'] : ['', ''])
   const [solved, setSolved] = useState<SolveResult | null>(null)
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    setType(initialType)
+    setInputs(initialType === 'system' ? ['2x + y = 10', 'x - y = 2'] : ['', ''])
+    setSolved(null)
+    setError('')
+  }, [initialType])
 
   const handleSolve = () => {
     setError('')

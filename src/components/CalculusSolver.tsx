@@ -270,11 +270,17 @@ function solveLimit(expr: string, targetStr: string): SolvedResult {
   }
 }
 
-export default function CalculusSolver() {
+export default function CalculusSolver({ initialMode = 'derivative' }: { initialMode?: CalcMode } = {}) {
   // Engine Hydration: Read smart query from URL if present
   const search = useSearch({ strict: false }) as { query?: string }
-  const [mode, setMode] = useState<CalcMode>('derivative')
+  const [mode, setMode] = useState<CalcMode>(initialMode)
   const [input, setInput] = useState(search.query || '')
+
+  useEffect(() => {
+    setMode(initialMode)
+    setSolved(null)
+    setError('')
+  }, [initialMode])
   const [lowerBound, setLowerBound] = useState('0')
   const [upperBound, setUpperBound] = useState('2')
   const [limitTarget, setLimitTarget] = useState('0')

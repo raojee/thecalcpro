@@ -10,6 +10,8 @@ const GridIcon = () => (
 export function NotFoundPage() {
   return (
     <div className="min-h-screen flex items-center justify-center px-6 relative overflow-hidden" style={{ background: 'var(--bg-base)' }}>
+      <title>404 — Page Not Found | TheCalcPro</title>
+      <meta name="robots" content="noindex, nofollow" />
       {/* Ambient glow */}
       <div
         className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full opacity-10 pointer-events-none blur-[120px]"

@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo } from 'react'
 import { useSearch } from '@tanstack/react-router'
 import { motion, AnimatePresence } from 'framer-motion'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
@@ -7,7 +7,7 @@ import MathRenderer from './ui/MathRenderer'
 import GlassCard from './ui/GlassCard'
 import ResultActions from './ui/ResultActions'
 
-export default function StatisticsCalculator() {
+export default function StatisticsCalculator({ focusMetric }: { focusMetric?: 'rsd' | 'sd' | 'mmm' } = {}) {
   const search = useSearch({ strict: false }) as { query?: string }
   const [input, setInput] = useState(search.query || '12, 15, 22, 18, 25, 30, 22, 19, 21, 28')
   
@@ -49,8 +49,12 @@ export default function StatisticsCalculator() {
       modeDisplay = modeCandidates.join(', ')
     }
 
-    const variance = nums.reduce((a, b) => a + (b - mean) ** 2, 0) / n
+    const sumSq = nums.reduce((a, b) => a + (b - mean) ** 2, 0)
+    const variance = sumSq / n
     const stdDev = Math.sqrt(variance)
+    const sampleVariance = n > 1 ? sumSq / (n - 1) : 0
+    const sampleStdDev = Math.sqrt(sampleVariance)
+    const rsd = mean !== 0 ? (sampleStdDev / Math.abs(mean)) * 100 : 0
 
     const chartData = Object.entries(counts).map(([val, freq]) => ({
       val: parseFloat(val),
@@ -68,8 +72,11 @@ export default function StatisticsCalculator() {
       max: sorted[n - 1],
       variance,
       stdDev,
+      sampleVariance,
+      sampleStdDev,
+      rsd,
       chartData,
-      latex: `\\bar{x} = ${mean.toFixed(2)}, \\sigma = ${stdDev.toFixed(2)}, \\sigma^2 = ${variance.toFixed(2)}`
+      latex: `\\bar{x} = ${mean.toFixed(2)},\\ s = ${sampleStdDev.toFixed(2)},\\ \\sigma = ${stdDev.toFixed(2)},\\ \\text{RSD} = ${rsd.toFixed(2)}\\%`
     }
   }, [input])
 
@@ -139,21 +146,31 @@ export default function StatisticsCalculator() {
                 className="space-y-8"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {[
-                    { label: 'Arithmetic Mean', value: stats.mean, formula: '\\bar{x} = \\frac{\\sum x}{n}' },
-                    { label: 'Median Value', value: stats.median, formula: '\\tilde{x}' },
-                    { label: 'Modal Value', value: stats.mode, formula: 'Mode' },
-                    { label: 'Std. Deviation', value: stats.stdDev, formula: '\\sigma = \\sqrt{\\frac{\\sum(x-\\mu)^2}{n}}' },
-                    { label: 'Population Variance', value: stats.variance, formula: '\\sigma^2' },
-                    { label: 'Total Range Spread', value: stats.range, formula: 'x_{max} - x_{min}' },
-                  ].map((s, i) => (
+                  {(focusMetric === 'rsd'
+                    ? [
+                        { label: 'Relative Std. Dev (%RSD)', value: `${parseFloat(stats.rsd.toFixed(4))}%`, formula: '\\frac{s}{|\\bar{x}|}\\times 100\\%', highlight: true },
+                        { label: 'Sample Std. Dev (s)', value: stats.sampleStdDev, formula: 's = \\sqrt{\\frac{\\sum(x-\\bar{x})^2}{n-1}}' },
+                        { label: 'Arithmetic Mean (x̄)', value: stats.mean, formula: '\\bar{x} = \\frac{\\sum x}{n}' },
+                        { label: 'Population Std. Dev (σ)', value: stats.stdDev, formula: '\\sigma = \\sqrt{\\frac{\\sum(x-\\mu)^2}{n}}' },
+                        { label: 'Sample Variance (s²)', value: stats.sampleVariance, formula: 's^2' },
+                        { label: 'Median Value', value: stats.median, formula: '\\tilde{x}' },
+                      ]
+                    : [
+                        { label: 'Arithmetic Mean', value: stats.mean, formula: '\\bar{x} = \\frac{\\sum x}{n}' },
+                        { label: 'Median Value', value: stats.median, formula: '\\tilde{x}' },
+                        { label: 'Modal Value', value: stats.mode, formula: 'Mode' },
+                        { label: 'Sample Std. Dev (s)', value: stats.sampleStdDev, formula: 's = \\sqrt{\\frac{\\sum(x-\\bar{x})^2}{n-1}}' },
+                        { label: 'Population Std. Dev (σ)', value: stats.stdDev, formula: '\\sigma = \\sqrt{\\frac{\\sum(x-\\mu)^2}{n}}' },
+                        { label: 'Relative Std. Dev (%RSD)', value: `${parseFloat(stats.rsd.toFixed(2))}%`, formula: '\\frac{s}{|\\bar{x}|}\\times 100\\%' },
+                      ]
+                  ).map((s, i) => (
                     <motion.div
                       key={s.label}
                       initial={{ opacity: 0, y: 15 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: i * 0.04 }}
                     >
-                      <GlassCard className="h-full group hover:border-amber/30 transition-all relative overflow-hidden border-white/5 shadow-xl">
+                      <GlassCard className={`h-full group hover:border-amber/30 transition-all relative overflow-hidden shadow-xl ${'highlight' in s && s.highlight ? 'border-amber/40 bg-amber/[0.04]' : 'border-white/5'}`}>
                         <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-all scale-90 origin-top-right">
                            <ResultActions latex={s.formula} result={String(s.value)} />
                         </div>
@@ -162,7 +179,7 @@ export default function StatisticsCalculator() {
                             <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted opacity-70">{s.label}</span>
                             <MathRenderer math={s.formula} className="text-[10px] opacity-40 group-hover:opacity-100 transition-opacity" />
                           </div>
-                          <div className="text-3xl font-black tracking-tight overflow-hidden text-ellipsis" style={{ color: typeof s.value === 'number' ? 'var(--amber)' : 'var(--text-primary)' }}>
+                          <div className="text-3xl font-black tracking-tight overflow-hidden text-ellipsis" style={{ color: typeof s.value === 'number' || ('highlight' in s && s.highlight) ? 'var(--amber)' : 'var(--text-primary)' }}>
                              {typeof s.value === 'number' ? parseFloat(s.value.toFixed(4)) : s.value}
                           </div>
                         </div>

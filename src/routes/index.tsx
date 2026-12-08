@@ -9,13 +9,13 @@ import { solversData } from '../config/solversData'
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
-      { title: 'TheCalcPro — Free Online Math Solver & Calculator Platform' },
-      { name: 'description', content: 'TheCalcPro is a free all-in-one math solver with step-by-step Calculus and Algebra Solvers, a Scientific Calculator and graphing — 100% client-side.' },
-      { property: 'og:title', content: 'TheCalcPro — Free Online Math Solver & Calculator Platform' },
-      { property: 'og:description', content: 'TheCalcPro is a free all-in-one math solver with step-by-step Calculus and Algebra Solvers, a Scientific Calculator and graphing — 100% client-side.' },
+      { title: 'TheCalcPro (Calc Solver Pro) — Free Online Math Solver' },
+      { name: 'description', content: 'TheCalcPro (Calc Solver Pro) is a free all-in-one online math solver with step-by-step Calculus & Algebra Solvers, Scientific Calculator, and 2D graphing.' },
+      { property: 'og:title', content: 'TheCalcPro (Calc Solver Pro) — Free Online Math Solver' },
+      { property: 'og:description', content: 'TheCalcPro (Calc Solver Pro) is a free all-in-one online math solver with step-by-step Calculus & Algebra Solvers, Scientific Calculator, and 2D graphing.' },
       { property: 'og:url', content: 'https://thecalcpro.com' },
-      { name: 'twitter:title', content: 'TheCalcPro — Free Online Math Solver & Calculator Platform' },
-      { name: 'twitter:description', content: 'TheCalcPro is a free all-in-one math solver with step-by-step Calculus and Algebra Solvers, a Scientific Calculator and graphing — 100% client-side.' },
+      { name: 'twitter:title', content: 'TheCalcPro (Calc Solver Pro) — Free Online Math Solver' },
+      { name: 'twitter:description', content: 'TheCalcPro (Calc Solver Pro) is a free all-in-one online math solver with step-by-step Calculus & Algebra Solvers, Scientific Calculator, and 2D graphing.' },
     ],
   }),
   component: HomePage,
@@ -327,7 +327,7 @@ function HomePage() {
           </div>
 
           <p className="max-w-xl mx-auto text-base sm:text-lg leading-relaxed mb-12" style={{ color: 'var(--text-secondary)' }}>
-            TheCalcPro is a world-class math platform providing instant step-by-step solutions, interactive graphing, and precision engineering tools — all running at the speed of light, right in your browser.
+            TheCalcPro (Calc Solver Pro) is a world-class online math solver providing instant step-by-step solutions, interactive 2D graphing, and precision engineering calculators — all running at 0ms latency right in your browser.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
