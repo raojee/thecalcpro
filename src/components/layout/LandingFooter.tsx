@@ -34,7 +34,7 @@ export default function LandingFooter() {
         {/* Divider */}
         <div className="h-px w-full mb-16" style={{ background: 'linear-gradient(90deg, transparent, var(--border-strong), transparent)' }} />
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-8">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-1 space-y-6">
             <Link to="/" className="inline-block group transition-transform hover:scale-105">
@@ -113,39 +113,6 @@ export default function LandingFooter() {
                 </svg>
               </a>
             </div>
-
-            {/* Featured Badges */}
-            <div className="pt-2 flex flex-col items-start gap-3">
-              <a
-                href="https://www.producthunt.com/products/thecalcpro?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-thecalcpro"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block transition-transform duration-200 hover:scale-[1.02]"
-              >
-                <img
-                  alt="TheCalcPro - Free client-side math solver & graphing platform with steps | Product Hunt"
-                  width="250"
-                  height="54"
-                  loading="lazy"
-                  src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1318142&theme=dark&t=1794787735037"
-                />
-              </a>
-
-              <a
-                href="https://launchstag.com/p/thecalcpro"
-                target="_blank"
-                rel="noopener"
-                className="inline-block transition-transform duration-200 hover:scale-[1.02]"
-              >
-                <img
-                  src="https://launchstag.com/badge-light.svg"
-                  alt="Featured on Launchstag"
-                  width="198"
-                  height="62"
-                  loading="lazy"
-                />
-              </a>
-            </div>
           </div>
 
           {/* Link Columns */}
@@ -170,6 +137,41 @@ export default function LandingFooter() {
               </ul>
             </div>
           ))}
+        </div>
+
+        {/* Featured Badges — Single Horizontal Line */}
+        <div className="flex flex-row flex-nowrap items-center gap-3 mb-12">
+          <a
+            href="https://www.producthunt.com/products/thecalcpro?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-thecalcpro"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 transition-transform duration-200 hover:scale-[1.02]"
+          >
+            <img
+              alt="TheCalcPro - Free client-side math solver & graphing platform with steps | Product Hunt"
+              width="250"
+              height="54"
+              loading="lazy"
+              className="h-10 sm:h-[54px] w-auto"
+              src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1318142&theme=dark&t=1794787735037"
+            />
+          </a>
+
+          <a
+            href="https://launchstag.com/p/thecalcpro"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex shrink-0 transition-transform duration-200 hover:scale-[1.02]"
+          >
+            <img
+              src="https://launchstag.com/badge-light.svg"
+              alt="Featured on Launchstag"
+              width="198"
+              height="62"
+              loading="lazy"
+              className="h-[46px] sm:h-[62px] w-auto"
+            />
+          </a>
         </div>
 
         {/* Live Environment & Client Telemetry Strip */}
