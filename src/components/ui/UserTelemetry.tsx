@@ -461,7 +461,8 @@ export function HeaderTelemetryPill() {
                 °C/°F &amp; Wind Converter →
               </Link>
               <Link
-                to="/solvers/solar-panel-calculator"
+                to="/solvers/$slug"
+                params={{ slug: 'solar-panel-calculator' }}
                 onClick={() => setOpen(false)}
                 className="text-amber hover:underline"
               >

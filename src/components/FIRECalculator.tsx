@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import { TrendingUp, Landmark, CalendarDays, DollarSign } from 'lucide-react'
 import GlassCard from './ui/GlassCard'
 

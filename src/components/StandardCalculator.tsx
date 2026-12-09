@@ -1,4 +1,4 @@
-import { useReducer, useEffect, useRef, useState, useCallback } from 'react'
+import { useReducer, useEffect, useState, useCallback } from 'react'
 
 interface State {
   display: string

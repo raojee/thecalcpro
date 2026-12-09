@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react'
-import { Clock, Moon, Sun, Info } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { Moon, Sun, Info } from 'lucide-react'
 import GlassCard from './ui/GlassCard'
 
 type Mode = 'wake' | 'now'

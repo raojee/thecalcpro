@@ -3,10 +3,10 @@ import { useSearch } from '@tanstack/react-router'
 import GlassCard from './ui/GlassCard'
 
 function InputRow({
-  label, id, value, onChange, unit, step = 'any', min = '0', prefix,
+  label, id, value, onChange, unit, step = 'any', min = '0', max, prefix,
 }: {
   label: string; id: string; value: string | number; onChange: (v: string) => void
-  unit?: string; step?: string; min?: string; prefix?: string
+  unit?: string; step?: string; min?: string; max?: string; prefix?: string
 }) {
   return (
     <div className="flex flex-col gap-1.5">
@@ -16,7 +16,7 @@ function InputRow({
       <div className="flex items-center gap-2">
         {prefix && <span className="text-sm font-black" style={{ color: 'var(--text-muted)' }}>{prefix}</span>}
         <input
-          id={id} type="number" step={step} min={min}
+          id={id} type="number" step={step} min={min} max={max}
           value={value}
           onChange={e => onChange(e.target.value)}
           className="flex-1 px-4 py-3 rounded-2xl font-bold text-sm outline-none transition-all focus:ring-1 focus:ring-amber/30"

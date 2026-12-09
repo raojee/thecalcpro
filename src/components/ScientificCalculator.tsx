@@ -1,4 +1,4 @@
-import { useReducer, useEffect, useState, useCallback, useRef } from 'react'
+import { useReducer, useEffect, useState, useCallback } from 'react'
 import { evaluate as mathEvaluate } from 'mathjs'
 import StepByStep from './ui/StepByStep'
 
@@ -188,7 +188,7 @@ export default function ScientificCalculator() {
   const [memory, setMemory] = useState<number>(0)
   const [result, setResult] = useState<string | null>(null)
   const [history, setHistory] = useState<{ expr: string; result: string }[]>([])
-  const [pressedKey, setPressedKey] = useState<string | null>(null)
+  const [, setPressedKey] = useState<string | null>(null)
 
   const flash = useCallback((key: string) => {
     setPressedKey(key)
