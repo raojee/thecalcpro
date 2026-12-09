@@ -102,11 +102,13 @@ export const Route = createRootRoute({
                 height: 512,
               },
               sameAs: [
-                'https://github.com/raojee',
+                'https://github.com/raojee/thecalcpro',
                 'https://www.facebook.com/profile.php?id=61590309694532',
                 'https://www.youtube.com/@Thecalcpro',
                 'https://thecalcpro.blogspot.com',
                 'https://www.producthunt.com/products/thecalcpro',
+                'https://launchstag.com/p/thecalcpro',
+                'https://chromewebstore.google.com/detail/thecalcpro-%E2%80%94-scientific-c/lalcepeafpnlelofnailmgihkpjpgljb',
               ],
             },
             {

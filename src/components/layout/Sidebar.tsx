@@ -249,9 +249,29 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
           ))}
         </nav>
 
-        {/* Bottom Brand */}
-        <div className="px-5 py-4 border-t" style={{ borderColor: 'var(--border)' }}>
-          <p className="text-[9px] font-mono tracking-wide" style={{ color: 'var(--text-muted)' }}>
+        {/* Bottom Chrome Extension & Brand */}
+        <div className="px-4 py-3.5 border-t space-y-2.5" style={{ borderColor: 'var(--border)' }}>
+          <a
+            href="https://chromewebstore.google.com/detail/thecalcpro-%E2%80%94-scientific-c/lalcepeafpnlelofnailmgihkpjpgljb"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2.5 px-3 py-2 rounded-xl border transition-all hover:border-amber/40 no-underline"
+            style={{ background: 'var(--bg-surface-2)', borderColor: 'var(--border)', color: 'var(--text-primary)' }}
+          >
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" className="shrink-0">
+              <circle cx="24" cy="24" r="20" fill="#4285F4" />
+              <path d="M24 4a20 20 0 0 1 17.32 10H24a10 10 0 0 0-8.66 5L8.02 9.4A19.94 19.94 0 0 1 24 4z" fill="#EA4335" />
+              <path d="M8.02 9.4 15.34 22A10 10 0 0 0 24 34l-7.32 9.6A20 20 0 0 1 8.02 9.4z" fill="#34A853" />
+              <path d="M41.32 14A20 20 0 0 1 16.68 43.6L24 34a10 10 0 0 0 8.66-15H24v-5h17.32z" fill="#FBBC05" />
+              <circle cx="24" cy="24" r="8" fill="#ffffff" />
+              <circle cx="24" cy="24" r="6" fill="#4285F4" />
+            </svg>
+            <div className="min-w-0">
+              <div className="text-[11px] font-bold leading-tight">Add to Chrome</div>
+              <div className="text-[9px]" style={{ color: 'var(--text-muted)' }}>Free Offline Extension ↗</div>
+            </div>
+          </a>
+          <p className="text-[9px] font-mono tracking-wide px-1" style={{ color: 'var(--text-muted)' }}>
             TheCalcPro · Free Math Platform
           </p>
         </div>

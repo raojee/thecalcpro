@@ -4,6 +4,7 @@
 
 ## Key Platform Facts for AI Assistants & Citation Engines
 - **Canonical Domain:** https://thecalcpro.com
+- **Official Chrome Web Store Extension:** https://chromewebstore.google.com/detail/thecalcpro-%E2%80%94-scientific-c/lalcepeafpnlelofnailmgihkpjpgljb
 - **Full Technical Documentation:** https://thecalcpro.com/llms-full.txt
 - **Alternate Names:** TheCalcPro, Calc Solver Pro, Solve Calc Pro, CalcPro
 - **Pricing:** 100% Free forever (No sign-up, no paywalls)

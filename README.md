@@ -9,6 +9,7 @@
 **100% Client-Side Step-by-Step Math Solver, 2D Graphing Calculator, Statistics Suite & Engineering Toolkit**
 
 [![Live Website](https://img.shields.io/badge/Live_Platform-thecalcpro.com-ff9d2e?style=for-the-badge&logo=googlechrome&logoColor=white)](https://thecalcpro.com)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome_Extension-Install_Free-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/thecalcpro-%E2%80%94-scientific-c/lalcepeafpnlelofnailmgihkpjpgljb)
 [![Client-Side Engine](https://img.shields.io/badge/Latency-0ms_Client--Side-10b981?style=for-the-badge)](https://thecalcpro.com/about)
 [![Tools Count](https://img.shields.io/badge/Calculators-60%2B_Verified_Solvers-3b82f6?style=for-the-badge)](https://thecalcpro.com/#solvers)
 [![PWA Ready](https://img.shields.io/badge/Offline_PWA-Supported-8b5cf6?style=for-the-badge)](https://thecalcpro.com)
@@ -211,6 +212,7 @@ npm run build
 ## Connect with TheCalcPro
 
 - **Official Website:** [https://thecalcpro.com](https://thecalcpro.com)
+- **Official Chrome Extension:** [Install Free from Chrome Web Store](https://chromewebstore.google.com/detail/thecalcpro-%E2%80%94-scientific-c/lalcepeafpnlelofnailmgihkpjpgljb)
 - **Engineering & Math Blog:** [https://thecalcpro.com/blog](https://thecalcpro.com/blog) · [Blogger](https://thecalcpro.blogspot.com)
 - **YouTube:** [@Thecalcpro](https://www.youtube.com/@Thecalcpro)
 - **Facebook:** [TheCalcPro Official](https://www.facebook.com/profile.php?id=61590309694532)

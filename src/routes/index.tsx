@@ -330,11 +330,28 @@ function HomePage() {
             TheCalcPro (Calc Solver Pro) is a world-class online math solver providing instant step-by-step solutions, interactive 2D graphing, and precision engineering calculators — all running at 0ms latency right in your browser.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link to="/scientific" className="amber-btn px-10 py-4 text-sm font-bold tracking-wide w-full sm:w-auto text-center">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
+            <Link to="/scientific" className="amber-btn px-9 py-4 text-sm font-bold tracking-wide w-full sm:w-auto text-center">
               Launch Calculator →
             </Link>
-            <a href="#features" className="glass px-10 py-4 text-sm font-bold tracking-wide w-full sm:w-auto text-center rounded-[var(--radius)] hover:bg-[rgba(255,157,46,0.05)] transition-all" style={{ color: 'var(--text-secondary)' }}>
+            <a
+              href="https://chromewebstore.google.com/detail/thecalcpro-%E2%80%94-scientific-c/lalcepeafpnlelofnailmgihkpjpgljb"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-amber px-7 py-4 text-sm font-bold tracking-wide w-full sm:w-auto text-center rounded-[var(--radius)] hover:border-amber/40 transition-all inline-flex items-center justify-center gap-2.5 border border-amber/20"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" className="shrink-0">
+                <circle cx="24" cy="24" r="20" fill="#4285F4" />
+                <path d="M24 4a20 20 0 0 1 17.32 10H24a10 10 0 0 0-8.66 5L8.02 9.4A19.94 19.94 0 0 1 24 4z" fill="#EA4335" />
+                <path d="M8.02 9.4 15.34 22A10 10 0 0 0 24 34l-7.32 9.6A20 20 0 0 1 8.02 9.4z" fill="#34A853" />
+                <path d="M41.32 14A20 20 0 0 1 16.68 43.6L24 34a10 10 0 0 0 8.66-15H24v-5h17.32z" fill="#FBBC05" />
+                <circle cx="24" cy="24" r="8" fill="#ffffff" />
+                <circle cx="24" cy="24" r="6" fill="#4285F4" />
+              </svg>
+              Add to Chrome — Free
+            </a>
+            <a href="#features" className="glass px-8 py-4 text-sm font-bold tracking-wide w-full sm:w-auto text-center rounded-[var(--radius)] hover:bg-[rgba(255,157,46,0.05)] transition-all" style={{ color: 'var(--text-secondary)' }}>
               Explore Features
             </a>
           </div>

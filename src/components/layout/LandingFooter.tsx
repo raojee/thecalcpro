@@ -139,8 +139,8 @@ export default function LandingFooter() {
           ))}
         </div>
 
-        {/* Featured Badges — Single Horizontal Line */}
-        <div className="flex flex-row flex-nowrap items-center gap-3 mb-12">
+        {/* Featured & Store Badges — Single Horizontal Line */}
+        <div className="flex flex-row flex-wrap items-center gap-3 mb-12">
           <a
             href="https://www.producthunt.com/products/thecalcpro?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-thecalcpro"
             target="_blank"
@@ -152,7 +152,7 @@ export default function LandingFooter() {
               width="250"
               height="54"
               loading="lazy"
-              className="h-10 sm:h-[54px] w-auto"
+              className="h-11 sm:h-[54px] w-auto"
               src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1318142&theme=dark&t=1794787735037"
             />
           </a>
@@ -169,8 +169,34 @@ export default function LandingFooter() {
               width="198"
               height="62"
               loading="lazy"
-              className="h-[46px] sm:h-[62px] w-auto"
+              className="h-[50px] sm:h-[62px] w-auto"
             />
+          </a>
+
+          <a
+            href="https://chromewebstore.google.com/detail/thecalcpro-%E2%80%94-scientific-c/lalcepeafpnlelofnailmgihkpjpgljb"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Get TheCalcPro on Chrome Web Store"
+            className="inline-flex items-center gap-3 h-11 sm:h-[54px] px-4 rounded-xl shrink-0 transition-all duration-200 hover:scale-[1.02] hover:border-amber/40 no-underline"
+            style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-strong)', color: 'var(--text-primary)' }}
+          >
+            <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" className="shrink-0">
+              <circle cx="24" cy="24" r="20" fill="#4285F4" />
+              <path d="M24 4a20 20 0 0 1 17.32 10H24a10 10 0 0 0-8.66 5L8.02 9.4A19.94 19.94 0 0 1 24 4z" fill="#EA4335" />
+              <path d="M8.02 9.4 15.34 22A10 10 0 0 0 24 34l-7.32 9.6A20 20 0 0 1 8.02 9.4z" fill="#34A853" />
+              <path d="M41.32 14A20 20 0 0 1 16.68 43.6L24 34a10 10 0 0 0 8.66-15H24v-5h17.32z" fill="#FBBC05" />
+              <circle cx="24" cy="24" r="8" fill="#ffffff" />
+              <circle cx="24" cy="24" r="6" fill="#4285F4" />
+            </svg>
+            <div className="leading-tight text-left">
+              <div className="text-[9px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                Available in the
+              </div>
+              <div className="text-xs sm:text-sm font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>
+                Chrome Web Store
+              </div>
+            </div>
           </a>
         </div>
 
