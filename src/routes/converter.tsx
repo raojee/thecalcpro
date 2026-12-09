@@ -5,16 +5,16 @@ import FAQSection from '../components/ui/FAQSection'
 export const Route = createFileRoute('/converter')({
   head: () => ({
     meta: [
-      { title: 'Unit Converter Online (Free) — Metric & Imperial' },
+      { title: 'Unit Conversion Calculator — Metric Conversion (Free)' },
       {
         name: 'description',
         content:
-          'Free Online Unit Converter & Unit Conversion Calculator. Convert length (m, ft, in), weight (kg, lbs), temperature (°C, °F, K), volume, and speed instantly.',
+          'Instant unit conversion & metric conversion: cm to inches, kg to lbs, °C to °F, km to miles, liters to gallons and more. Free, instant, no sign-up.',
       },
       {
         name: 'keywords',
         content:
-          'unit converter, unit conversion, unit conversion calculator, metric to imperial converter, length converter, weight converter, temperature converter, kg to lbs, celsius to fahrenheit',
+          'unit conversion, metric conversion, unit converter, unit conversion calculator, metric conversion calculator, metric to imperial converter, length converter, weight converter, temperature converter, kg to lbs, celsius to fahrenheit',
       },
       { property: 'og:title', content: 'Unit Conversion Calculator Online (Free) | TheCalcPro' },
       { property: 'og:description', content: 'Free Online Unit Converter & Unit Conversion Calculator. Convert length (m, ft, in), weight (kg, lbs), temperature (°C, °F, K), volume, and speed instantly.' },

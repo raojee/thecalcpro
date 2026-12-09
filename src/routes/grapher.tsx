@@ -5,11 +5,11 @@ import FAQSection from '../components/ui/FAQSection'
 export const Route = createFileRoute('/grapher')({
   head: () => ({
     meta: [
-      { title: 'Graphing Calculator Online (Free) — Function Plotter' },
+      { title: 'Graphing Calculator — Free Online Graph Plotter (No Sign-Up)' },
       {
         name: 'description',
         content:
-          'Free online graphing calculator and function plotter. Plot multiple equations at once, detect asymptotes, and explore domain and range in 2D.',
+          'Free online graphing calculator: type y = x², sin(x) or 1/x and see the graph instantly. Plot multiple functions, zoom & pan, find intersections and asymptotes.',
       },
       {
         name: 'keywords',

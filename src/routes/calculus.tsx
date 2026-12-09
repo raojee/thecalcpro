@@ -11,6 +11,11 @@ export const Route = createFileRoute('/calculus')({
         content:
           'Free online Calculus Solver & Derivative Calculator with step-by-step solutions for f′(x) derivatives, definite integrals ∫f(x)dx, and limits in your browser.',
       },
+      {
+        name: 'keywords',
+        content:
+          'calculus solver, calculus calculator, calculus solver with steps, derivative calculator, integral calculator, limit calculator, calc solver, differentiation calculator',
+      },
       { property: 'og:title', content: 'Calculus Solver — Derivatives, Integrals & Limits (Free) | TheCalcPro' },
       { property: 'og:description', content: 'Free online Calculus Solver & Derivative Calculator with step-by-step solutions for f′(x) derivatives, definite integrals ∫f(x)dx, and limits in your browser.' },
       { name: 'twitter:title', content: 'Calculus Solver — Derivatives, Integrals & Limits (Free) | TheCalcPro' },
@@ -109,6 +114,12 @@ function CalculusPage() {
         <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
           Free online calculus solver for symbolic derivatives f′(x), definite integrals ∫f(x)dx, and limits — enter any function to get instant step-by-step solutions.
         </p>
+        <ul className="mt-3 flex flex-wrap gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
+          <li className="px-2.5 py-1 rounded-full glass">✓ Derivatives with steps</li>
+          <li className="px-2.5 py-1 rounded-full glass">✓ Definite integrals</li>
+          <li className="px-2.5 py-1 rounded-full glass">✓ Limits (incl. ∞)</li>
+          <li className="px-2.5 py-1 rounded-full glass">✓ Free, no sign-up</li>
+        </ul>
       </div>
       <CalculusSolver />
 
@@ -142,6 +153,12 @@ function CalculusPage() {
             </Link>
           ))}
         </div>
+        <p className="mt-4 text-sm" style={{ color: 'var(--text-secondary)' }}>
+          New to calculus? Read our{' '}
+          <Link to="/blog/$slug" params={{ slug: 'calculus-solver-derivatives-integrals-limits-guide' }} className="text-amber hover:underline">
+            Calculus Solver guide: derivatives, integrals &amp; limits explained
+          </Link>.
+        </p>
       </section>
 
       {/* SEO Content Article */}

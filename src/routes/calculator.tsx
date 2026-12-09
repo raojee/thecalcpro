@@ -5,21 +5,21 @@ import FAQSection from '../components/ui/FAQSection'
 export const Route = createFileRoute('/calculator')({
   head: () => ({
     meta: [
-      { title: 'Free Online Calculator & Calc Solver — Basic & PEMDAS' },
+      { title: 'Basic Online Calculator (Free) — Simple Calc with History' },
       {
         name: 'description',
         content:
-          'Free Online Calculator & Calc Solver Pro for instant arithmetic, PEMDAS order of operations, percentages, keyboard shortcuts, and calculation history tape.',
+          'Free basic online calculator for everyday arithmetic: add, subtract, multiply, divide, percentages and PEMDAS order of operations, with keyboard support and a history tape.',
       },
       {
         name: 'keywords',
         content:
-          'online calculator, calc solver, calc solver pro, solve calc pro, calc solver online, calculator solver, basic calculator, pemdas calculator, free calculator',
+          'online calculator, basic calculator, simple calculator, calc, calc calculator, free calculator, pemdas calculator, calculator online',
       },
-      { property: 'og:title', content: 'Free Online Calculator & Calc Solver — Basic & PEMDAS | TheCalcPro' },
-      { property: 'og:description', content: 'Free Online Calculator & Calc Solver Pro for instant arithmetic, PEMDAS order of operations, percentages, keyboard shortcuts, and calculation history tape.' },
-      { name: 'twitter:title', content: 'Free Online Calculator & Calc Solver — Basic & PEMDAS | TheCalcPro' },
-      { name: 'twitter:description', content: 'Free Online Calculator & Calc Solver Pro for instant arithmetic, PEMDAS order of operations, percentages, keyboard shortcuts, and calculation history tape.' },
+      { property: 'og:title', content: 'Basic Online Calculator (Free) — Simple Calc with History | TheCalcPro' },
+      { property: 'og:description', content: 'Free basic online calculator for everyday arithmetic: add, subtract, multiply, divide, percentages and PEMDAS order of operations, with keyboard support and a history tape.' },
+      { name: 'twitter:title', content: 'Basic Online Calculator (Free) — Simple Calc with History | TheCalcPro' },
+      { name: 'twitter:description', content: 'Free basic online calculator for everyday arithmetic: add, subtract, multiply, divide, percentages and PEMDAS order of operations, with keyboard support and a history tape.' },
       { property: 'og:url', content: 'https://thecalcpro.com/calculator' },
       { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' },
     ],
@@ -50,11 +50,11 @@ function BasicPage() {
   const appSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Basic Online Calculator & Standard Solver",
+    "name": "Basic Online Calculator",
     "alternateName": [
       "Standard Calculator",
       "Basic Calculator Online",
-      "Standard Solver",
+      "Simple Calculator",
       "Calc Calculator",
       "PEMDAS Calculator"
     ],
@@ -86,7 +86,7 @@ function BasicPage() {
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thecalcpro.com" },
-      { "@type": "ListItem", "position": 2, "name": "Online Calculator & PEMDAS Solver", "item": "https://thecalcpro.com/calculator" }
+      { "@type": "ListItem", "position": 2, "name": "Basic Online Calculator", "item": "https://thecalcpro.com/calculator" }
     ]
   }
 
@@ -107,11 +107,17 @@ function BasicPage() {
 
       <div className="mb-6 text-center">
         <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>
-          Standard Online Calculator &amp; PEMDAS Solver
+          Basic Online Calculator
         </h1>
         <p className="text-sm mb-4" style={{ color: 'var(--text-secondary)' }}>
-          Fast, free online calculator and math solver with PEMDAS order of operations, keyboard shortcuts, and history.
+          Fast, free everyday calculator with PEMDAS order of operations, keyboard shortcuts, and history.
         </p>
+        <a
+          href="/calculus"
+          className="inline-flex items-center gap-2 mb-4 px-4 py-2 rounded-xl text-sm font-semibold border border-amber/40 text-amber hover:bg-amber/10 transition-colors"
+        >
+          Looking for a Calculus Solver (derivatives, integrals, limits)? Open it here →
+        </a>
         <nav aria-label="Quick tool switcher" className="flex flex-wrap justify-center gap-2 text-xs">
           <a href="/scientific" className="px-3 py-1 rounded-full glass hover:border-amber/40 transition-colors" style={{ color: 'var(--text-secondary)' }}>
             Scientific Calculator →

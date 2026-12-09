@@ -5,11 +5,11 @@ import FAQSection from '../components/ui/FAQSection'
 export const Route = createFileRoute('/percentage')({
   head: () => ({
     meta: [
-      { title: 'Percentage Calculator Online (Free) — % Change & Diff' },
+      { title: 'Percentage Calculator — What % of X Is Y? (Free, Instant)' },
       {
         name: 'description',
         content:
-          'Free percentage calculator. Find what percent one number is of another, plus percentage increase/decrease, percentage difference and discounts.',
+          'Free percentage calculator: what is 15% of 80 (= 12)? 30 is what % of 120 (= 25%)? Plus % increase/decrease, percentage difference, discounts and tax — instant answers.',
       },
       {
         name: 'keywords',

@@ -5,6 +5,7 @@ import LandingFooter from '../components/layout/LandingFooter'
 import FAQSection from '../components/ui/FAQSection'
 import AdSlot from '../components/ui/AdSlot'
 import { solversData } from '../config/solversData'
+import { blogPosts } from '../config/blogData'
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -452,6 +453,35 @@ function HomePage() {
                 </div>
               </div>
               <span className="text-amber text-xs opacity-60 group-hover:opacity-100 shrink-0">→</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Guides & Tutorials (internal links to blog articles) ── */}
+      <section aria-label="Math Guides and Tutorials" className="max-w-6xl mx-auto px-6 pt-8 pb-8">
+        <div className="text-center mb-8 space-y-2">
+          <span className="text-[10px] font-black uppercase tracking-[0.3em] text-amber">Learn the Method</span>
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight" style={{ color: 'var(--text-primary)' }}>
+            Step-by-Step Math Guides
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {blogPosts.map(p => (
+            <Link
+              key={p.slug}
+              to="/blog/$slug"
+              params={{ slug: p.slug }}
+              className="p-4 rounded-xl border transition-all hover:border-amber/40 group"
+              style={{ background: 'var(--bg-surface)', borderColor: 'var(--border)' }}
+            >
+              <div className="text-[10px] uppercase tracking-wider text-amber mb-1">{p.category}</div>
+              <div className="text-sm font-bold group-hover:text-amber transition-colors" style={{ color: 'var(--text-primary)' }}>
+                {p.title}
+              </div>
+              <div className="text-xs mt-1 line-clamp-2" style={{ color: 'var(--text-muted)' }}>
+                {p.excerpt}
+              </div>
             </Link>
           ))}
         </div>

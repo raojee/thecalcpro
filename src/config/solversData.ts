@@ -1570,7 +1570,7 @@ export const solversData: SolverConfig[] = [
     formula: 'Wake Time = Bedtime + 15 min + (90 min × N cycles)',
     title: 'Sleep Time Calculator',
     subtitle: 'Optimal Sleep Cycle Finder',
-    description: 'Calculate the perfect time to go to bed or wake up. Optimize your 90-minute sleep cycles to wake up feeling refreshed and eliminate morning grogginess.',
+    description: 'Free sleep calculator: enter your wake-up time or bedtime and get the best times to sleep based on 90-minute cycles (e.g. wake 7:00 AM → bed 9:45 PM, 11:15 PM or 12:45 AM).',
     overview: 'The Sleep Time Calculator operates on the biological principle of human circadian rhythms, plotting out sequential 90-minute REM cycles. To prevent sleep inertia (waking up groggy mid-cycle), the engine backwards-calculates from your target alarm time, adding a standard 15-minute buffer to fall asleep. It provides precise times to target 3, 4, 5, or 6 complete sleep cycles, highlighting 5 cycles (7.5 hours) as the optimal adult recommendation.',
     intentKeywords: [
       'sleep calculator',
