@@ -189,6 +189,22 @@ export default function LandingFooter() {
           </a>
 
           <a
+            href="https://twelve.tools"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 transition-transform duration-200 hover:scale-[1.02]"
+          >
+            <img
+              src="https://twelve.tools/badge1-light.svg"
+              alt="Featured on Twelve Tools"
+              width="148"
+              height="40"
+              loading="lazy"
+              className="h-11 sm:h-[54px] w-auto"
+            />
+          </a>
+
+          <a
             href="https://chromewebstore.google.com/detail/thecalcpro-%E2%80%94-scientific-c/lalcepeafpnlelofnailmgihkpjpgljb"
             target="_blank"
             rel="noopener noreferrer"
