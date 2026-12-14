@@ -108,6 +108,7 @@ export const Route = createRootRoute({
                 'https://thecalcpro.blogspot.com',
                 'https://www.producthunt.com/products/thecalcpro',
                 'https://launchstag.com/p/thecalcpro',
+                'https://fazier.com/launches/thecalcpro.com',
                 'https://chromewebstore.google.com/detail/thecalcpro-%E2%80%94-scientific-c/lalcepeafpnlelofnailmgihkpjpgljb',
               ],
             },

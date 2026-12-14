@@ -174,6 +174,21 @@ export default function LandingFooter() {
           </a>
 
           <a
+            href="https://fazier.com/launches/thecalcpro.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 transition-transform duration-200 hover:scale-[1.02]"
+          >
+            <img
+              src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=neutral"
+              alt="Fazier badge"
+              width="120"
+              loading="lazy"
+              className="h-11 sm:h-[54px] w-auto"
+            />
+          </a>
+
+          <a
             href="https://chromewebstore.google.com/detail/thecalcpro-%E2%80%94-scientific-c/lalcepeafpnlelofnailmgihkpjpgljb"
             target="_blank"
             rel="noopener noreferrer"
