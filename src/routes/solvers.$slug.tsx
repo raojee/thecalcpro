@@ -29,7 +29,7 @@ import Dnd5eHpCalculator from '../components/Dnd5eHpCalculator'
 const SEO_TITLE_OVERRIDES: Record<string, string> = {
   'pyramid-volume-calculator': 'Pyramid Volume Formula & Calculator (V = ⅓Bh) — Free',
   'relative-standard-deviation-calculator': 'RSD Calculator & Formula (%RSD = s/x̄ × 100) — Free',
-  'derivative-calculator': 'Derivative Calculator with Steps (d/dx Solver) — Free',
+  'derivative-calculator': 'Derivative Calculator with Steps — Free f′(x) d/dx Solver',
   'definite-integral-calculator': 'Definite Integral Calculator with Steps (Free Online)',
   'limit-calculator': 'Limit Calculator with Steps — Calculus lim(x→c) Solver',
   'sleep-calculator': 'Sleep Calculator: When to Go to Bed & Wake Up (90-Min Cycles)',
@@ -38,6 +38,21 @@ const SEO_TITLE_OVERRIDES: Record<string, string> = {
   'mean-median-mode-calculator': 'Mean, Median, Mode & Range Calculator (Free Online)',
   't-test-calculator': "Student's T-Test & P-Value Calculator (Free Online)",
   'quadratic-equation-solver': 'Quadratic Equation Solver (ax² + bx + c = 0) — Steps',
+  'polynomial-factoring-calculator': 'Polynomial Factoring Calculator — Factor Completely (Free)',
+  'trapezoid-area-calculator': 'Trapezoid Area Calculator — A = ½(a + b)h (Free Steps)',
+  'linear-equation-solver': 'Linear Equation Solver (ax + b = c) — Free with Steps',
+  'system-of-equations-solver': 'System of Equations Solver (2×2 & 3×3) — Free Steps',
+}
+
+const CATEGORY_HUB_MAP: Record<
+  string,
+  { to: '/algebra' | '/calculus' | '/geometry' | '/statistics' | '/matrix'; label: string }
+> = {
+  Algebra: { to: '/algebra', label: 'Algebra Solver' },
+  Calculus: { to: '/calculus', label: 'Calculus Solver' },
+  Geometry: { to: '/geometry', label: 'Geometry Calculator' },
+  Statistics: { to: '/statistics', label: 'Statistics Calculator' },
+  Matrix: { to: '/matrix', label: 'Matrix Calculator' },
 }
 
 const GEOMETRY_SLUG_MAP: Record<string, Shape> = {
@@ -143,6 +158,7 @@ function SolverPageComponent() {
   }
 
   // Related calculators in the same category or solver type for internal PageRank & GEO discovery
+  const categoryHub = CATEGORY_HUB_MAP[solver.category]
   const relatedSolvers = solversData
     .filter(s => s.slug !== solver.slug && (s.category === solver.category || s.type === solver.type))
     .slice(0, 8)
@@ -218,7 +234,13 @@ function SolverPageComponent() {
            <div className="flex items-center gap-2 text-[10px] font-semibold tracking-wider uppercase" style={{ color: 'var(--text-muted)' }}>
               <Link to="/" className="hover:text-amber transition-colors">Home</Link>
               <span className="opacity-35">&gt;</span>
-              <span>Solvers</span>
+              {categoryHub ? (
+                <Link to={categoryHub.to} className="hover:text-amber transition-colors">
+                  {categoryHub.label}
+                </Link>
+              ) : (
+                <span>Solvers</span>
+              )}
               <span className="opacity-35">&gt;</span>
               <span className="text-amber truncate">{solver.title}</span>
            </div>

@@ -307,7 +307,7 @@ export const solversData: SolverConfig[] = [
     formula: 'd/dx [xⁿ] = n·xⁿ⁻¹ (with product, quotient and chain rules)',
     title: 'Derivative Calculator',
     subtitle: 'Compute derivatives of any function instantly',
-    description: 'Calculate derivatives using the power rule, chain rule, product rule, and quotient rule with complete step-by-step differentiation analysis.',
+    description: 'Free online Derivative Calculator with step-by-step solutions. Compute f′(x) using the power, product, quotient, and chain rules instantly — no sign-up required.',
 
     // ── AI Engine Visibility ──────────────────────────────────────────────────
     overview:
@@ -337,7 +337,7 @@ export const solversData: SolverConfig[] = [
 
     category: 'Calculus',
     type: 'calculus',
-    keywords: ['derivative calculator', 'differentiation', 'calculus solver', 'power rule', 'chain rule', 'step by step derivatives'],
+    keywords: ['derivative calculator', 'differentiation', 'calculus solver', 'power rule', 'chain rule', 'step by step derivatives', 'derivative solver with steps', 'online derivative calculator', 'first derivative calculator'],
     schema: {
       name: 'TheCalcPro Derivative Engine',
       description: 'Advanced calculus tool for computing derivatives with step-by-step differentiation logic.',
@@ -533,12 +533,12 @@ export const solversData: SolverConfig[] = [
     formula: 'ax + b = c  →  x = (c − b) / a',
     title: 'Linear Equation Solver',
     subtitle: 'Solve any single-variable linear equation',
-    description: 'Solve equations of the form ax + b = c step by step, with support for fractions, decimals, and negative coefficients.',
+    description: 'Free Linear Equation Solver with Steps. Solve ax + b = c equations instantly with fractions, decimals, and negative numbers — clear step-by-step algebra.',
     overview: 'The Linear Equation Solver isolates the unknown variable by applying inverse operations in the correct algebraic order: combining like terms on each side, moving constant terms via addition/subtraction, and finally dividing by the leading coefficient. Each transformation is displayed as a numbered step, making it ideal for verifying algebra homework or learning the mechanics of equation solving.',
     intentKeywords: ['solve linear equation step by step', 'isolate variable algebra calculator', 'ax plus b equals c solver', 'one variable equation solver'],
     category: 'Algebra',
     type: 'algebra',
-    keywords: ['linear equation', 'algebra solver', 'one variable equation', 'equation calculator'],
+    keywords: ['linear equation', 'algebra solver', 'one variable equation', 'equation calculator', 'free math equation solver', 'solve linear equations online'],
     schema: { name: 'TheCalcPro Linear Equation Solver', description: 'Step-by-step solver for single-variable linear equations.', category: 'AlgebraicApplication' },
     faqs: [
       { question: 'How do you solve a linear equation step by step?', answer: 'First, distribute and combine like terms on each side. Then move all variable terms to one side and constants to the other using addition or subtraction. Finally, divide both sides by the coefficient of the variable to isolate x.' },
@@ -621,12 +621,12 @@ export const solversData: SolverConfig[] = [
     formula: 'A = ½(a + b)h',
     title: 'Trapezoid & Trapezium Area Calculator',
     subtitle: 'Area of any trapezoid from parallel sides and height',
-    description: 'Compute the area of a trapezoid (trapezium) using A = ½(a+b)h, plus perimeter, midsegment, and diagonal lengths.',
+    description: 'Free Trapezoid Area Calculator with Steps. Find area in sq ft or meters using A = ½(a + b)h, plus perimeter and midsegment — instant online results.',
     overview: 'The Trapezoid Area Calculator applies A = ½(a+b)h where a and b are the two parallel sides (bases) and h is the perpendicular height. It also computes the perimeter by deriving the leg lengths from the height and base offset using the Pythagorean theorem, and shows the median (midsegment) length (a+b)/2 which equals the average base.',
     intentKeywords: ['trapezoid area formula calculator', 'area of trapezium calculator', 'area of trapezium step by step', 'parallel sides height trapezoid', 'midsegment of trapezoid'],
     category: 'Geometry',
     type: 'geometry',
-    keywords: ['trapezoid area calculator', 'area of trapezium calculator', 'trapezium calculator', 'trapezoid area', 'parallel sides'],
+    keywords: ['trapezoid area calculator', 'area of trapezium calculator', 'trapezium calculator', 'trapezoid area', 'parallel sides', 'trapezoid calculator', 'trapezoid square footage calculator'],
     schema: { name: 'TheCalcPro Trapezoid Tool', description: 'Area and perimeter calculator for trapezoids.', category: 'GeometryApplication' },
     faqs: [
       { question: 'What is the formula for the area of a trapezoid?', answer: 'Area = ½ × (a + b) × h, where a and b are the lengths of the two parallel sides and h is the perpendicular height between them. This formula averages the two bases and multiplies by the height, similar to a rectangle formula but accounting for the unequal sides.' },
@@ -841,21 +841,24 @@ export const solversData: SolverConfig[] = [
     formula: 'a² − b² = (a − b)(a + b)  |  ax² + bx + c = a(x − r₁)(x − r₂)',
     title: 'Polynomial Factoring Calculator',
     subtitle: 'Factor polynomials step-by-step',
-    description: 'Find the greatest common factor (GCF), factor trinomials, and use difference of squares to fully factor any polynomial.',
+    description: 'Free Polynomial Factoring Calculator with Steps. Factor completely using GCF, grouping, difference of squares/cubes (x³ − 1), and quadratic trinomials instantly.',
     overview: 'The Polynomial Factoring Calculator breaks down algebraic expressions into their simplest multipliable components. It begins by extracting the greatest common factor (GCF) from all terms. Then, it attempts pattern recognition such as difference of squares (a² - b² = (a+b)(a-b)), difference of cubes, perfect square trinomials, or grouping techniques for four-term polynomials.',
     intentKeywords: ['factor trinomials step by step', 'greatest common factor calculator algebra', 'difference of squares solver', 'factor by grouping calculator'],
     category: 'Algebra',
     type: 'algebra',
-    keywords: ['polynomial factoring', 'factor polynomials', 'algebra calculator', 'trinomial solver'],
+    keywords: ['polynomial factoring', 'factor polynomials', 'algebra calculator', 'trinomial solver', 'factor completely calculator', 'factoring calculator with steps', 'difference of cubes calculator', 'factor by grouping'],
     schema: { name: 'TheCalcPro Factoring Engine', description: 'Algebraic tool for factoring polynomials with step-by-step methods.', category: 'AlgebraicApplication' },
     faqs: [
       { question: 'What is factoring in algebra?', answer: 'Factoring is the process of breaking down an algebraic expression into simpler expressions (factors) that, when multiplied together, produce the original expression. It is the reverse of expanding.' },
-      { question: 'How do you factor a trinomial?', answer: 'For a trinomial ax² + bx + c, you look for two numbers that multiply to ac and add to b. You then rewrite the middle term bx using these numbers and factor by grouping.' }
+      { question: 'How do you factor a trinomial?', answer: 'For a trinomial ax² + bx + c, you look for two numbers that multiply to ac and add to b. You then rewrite the middle term bx using these numbers and factor by grouping.' },
+      { question: 'How do you factor a polynomial completely?', answer: 'Always start by factoring out the greatest common factor (GCF) from every term. Next, factor the remaining polynomial by checking for difference of squares (a² − b²), sum or difference of cubes (a³ ± b³), quadratic trinomials (ax² + bx + c), or factoring by grouping for four-term polynomials like 2t⁴ − 6t³ + 2t² − 6t = 2t(t² + 1)(t − 3). Continue until no factor can be broken down further.' },
+      { question: 'How do you factor x³ − 1 (difference of cubes)?', answer: 'Use the difference of cubes identity a³ − b³ = (a − b)(a² + ab + b²). Setting a = x and b = 1 gives x³ − 1 = (x − 1)(x² + x + 1). The quadratic factor x² + x + 1 has a negative discriminant (1 − 4 = −3), so it is irreducible over the real numbers.' }
     ],
     steps: [
       { title: 'Extract GCF', content: 'Find the greatest common factor of all coefficients and variables.' },
       { title: 'Identify Patterns', content: 'Check for special forms like difference of squares or perfect cubes.' },
-      { title: 'Factor the Remainder', content: 'Apply grouping or the ac-method to factor trinomials completely.' }
+      { title: 'Factor the Remainder', content: 'Apply grouping or the ac-method to factor trinomials completely.' },
+      { title: 'Verify by Expanding', content: 'Multiply the factored binomials and GCF back together to confirm they reproduce the original polynomial.' }
     ]
   },
   {

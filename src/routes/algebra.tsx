@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import AlgebraSolver from '../components/AlgebraSolver'
 import FAQSection from '../components/ui/FAQSection'
 
@@ -114,6 +114,38 @@ function AlgebraPage() {
         </p>
       </div>
       <AlgebraSolver />
+
+      {/* Algebra Topic Cluster Links */}
+      <section aria-label="Related Algebra Solvers" className="mt-12">
+        <h2 className="text-lg font-bold mb-3" style={{ color: 'var(--text-primary)' }}>
+          Specialized Algebra Solvers
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          {[
+            { slug: 'polynomial-factoring-calculator', title: 'Polynomial Factoring', sub: 'Factor completely: GCF, cubes & grouping' },
+            { slug: 'linear-equation-solver', title: 'Linear Equation Solver', sub: 'Solve ax + b = c step by step' },
+            { slug: 'quadratic-equation-solver', title: 'Quadratic Equation Solver', sub: 'Roots via quadratic formula' },
+            { slug: 'quadratic-discriminant-calculator', title: 'Discriminant Calculator', sub: 'Nature of roots: D = b² − 4ac' },
+            { slug: 'system-of-equations-solver', title: 'System of Equations', sub: 'Solve 2×2 & 3×3 systems' },
+            { slug: 'exponent-calculator', title: 'Exponent Calculator', sub: 'Powers, negative & fractional' },
+          ].map(item => (
+            <Link
+              key={item.slug}
+              to="/solvers/$slug"
+              params={{ slug: item.slug }}
+              className="p-3.5 rounded-xl border transition-all hover:border-amber/40 group"
+              style={{ background: 'var(--bg-surface)', borderColor: 'var(--border)' }}
+            >
+              <div className="text-sm font-semibold group-hover:text-amber transition-colors" style={{ color: 'var(--text-primary)' }}>
+                {item.title}
+              </div>
+              <div className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                {item.sub}
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* SEO Content Article */}
       <article className="mt-16 space-y-6" style={{ color: 'var(--text-secondary)' }}>

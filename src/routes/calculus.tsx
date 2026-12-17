@@ -9,7 +9,7 @@ export const Route = createFileRoute('/calculus')({
       {
         name: 'description',
         content:
-          'Free online Calculus Solver & Derivative Calculator with step-by-step solutions for f′(x) derivatives, definite integrals ∫f(x)dx, and limits in your browser.',
+          'Free Calculus Solver with step-by-step solutions. Compute derivatives f′(x), definite integrals ∫f(x)dx, and limits online with full rules — 100% free, no sign-up.',
       },
       {
         name: 'keywords',
@@ -17,9 +17,9 @@ export const Route = createFileRoute('/calculus')({
           'calculus solver, calculus calculator, calculus solver with steps, derivative calculator, integral calculator, limit calculator, calc solver, differentiation calculator',
       },
       { property: 'og:title', content: 'Calculus Solver — Derivatives, Integrals & Limits (Free) | TheCalcPro' },
-      { property: 'og:description', content: 'Free online Calculus Solver & Derivative Calculator with step-by-step solutions for f′(x) derivatives, definite integrals ∫f(x)dx, and limits in your browser.' },
+      { property: 'og:description', content: 'Free Calculus Solver with step-by-step solutions. Compute derivatives f′(x), definite integrals ∫f(x)dx, and limits online with full rules — 100% free, no sign-up.' },
       { name: 'twitter:title', content: 'Calculus Solver — Derivatives, Integrals & Limits (Free) | TheCalcPro' },
-      { name: 'twitter:description', content: 'Free online Calculus Solver & Derivative Calculator with step-by-step solutions for f′(x) derivatives, definite integrals ∫f(x)dx, and limits in your browser.' },
+      { name: 'twitter:description', content: 'Free Calculus Solver with step-by-step solutions. Compute derivatives f′(x), definite integrals ∫f(x)dx, and limits online with full rules — 100% free, no sign-up.' },
       { property: 'og:url', content: 'https://thecalcpro.com/calculus' },
       { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' },
     ],

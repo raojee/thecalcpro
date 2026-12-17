@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import GeometrySolver from '../components/GeometrySolver'
 import FAQSection from '../components/ui/FAQSection'
 
@@ -123,6 +123,38 @@ function GeometryPage() {
       <div className="min-h-[600px]">
         <GeometrySolver />
       </div>
+
+      {/* Geometry Topic Cluster Links */}
+      <section aria-label="Related Geometry Calculators" className="mt-12 max-w-3xl">
+        <h2 className="text-lg font-bold mb-3" style={{ color: 'var(--text-primary)' }}>
+          Specialized Geometry Calculators
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          {[
+            { slug: 'trapezoid-area-calculator', title: 'Trapezoid Area Calculator', sub: 'A = ½(a + b)h, perimeter & midsegment' },
+            { slug: 'pyramid-volume-calculator', title: 'Pyramid Volume Calculator', sub: 'V = ⅓Bh step-by-step formula' },
+            { slug: 'triangle-area-calculator', title: 'Triangle Area Calculator', sub: "Base-height & Heron's formula" },
+            { slug: 'sector-area-calculator', title: 'Circle Sector Area', sub: 'Arc length & sector area' },
+            { slug: 'cylinder-volume-calculator', title: 'Cylinder Volume', sub: 'V = πr²h & surface area' },
+            { slug: 'sphere-volume-calculator', title: 'Sphere Volume', sub: 'V = (4/3)πr³ & surface area' },
+          ].map(item => (
+            <Link
+              key={item.slug}
+              to="/solvers/$slug"
+              params={{ slug: item.slug }}
+              className="p-3.5 rounded-xl border transition-all hover:border-amber/40 group"
+              style={{ background: 'var(--bg-surface)', borderColor: 'var(--border)' }}
+            >
+              <div className="text-sm font-semibold group-hover:text-amber transition-colors" style={{ color: 'var(--text-primary)' }}>
+                {item.title}
+              </div>
+              <div className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                {item.sub}
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* SEO Content Article */}
       <article className="mt-16 space-y-6 max-w-3xl" style={{ color: 'var(--text-secondary)' }}>
