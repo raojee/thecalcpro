@@ -13,7 +13,7 @@ const llmsPath = path.resolve('public/llms.txt');
 const llmsFullPath = path.resolve('public/llms-full.txt');
 
 const BASE_URL = 'https://thecalcpro.com';
-const LAST_UPDATED = '2026-12-02';
+const LAST_UPDATED = '2026-12-22';
 
 const CORE_ROUTES = [
   { path: '/', priority: '1.0', title: 'TheCalcPro — Free Online Math & Calc Solver Pro Platform', desc: 'All-in-one client-side math solver, graphing calculator, and engineering toolkit.' },

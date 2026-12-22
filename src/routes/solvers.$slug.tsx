@@ -24,6 +24,7 @@ import CashOnCashCalculator from '../components/CashOnCashCalculator'
 import TDEECalculator from '../components/TDEECalculator'
 import SleepCalculator from '../components/SleepCalculator'
 import FIRECalculator from '../components/FIRECalculator'
+import SimpleInterestCalculator from '../components/SimpleInterestCalculator'
 import Dnd5eHpCalculator from '../components/Dnd5eHpCalculator'
 
 const SEO_TITLE_OVERRIDES: Record<string, string> = {
@@ -46,13 +47,14 @@ const SEO_TITLE_OVERRIDES: Record<string, string> = {
 
 const CATEGORY_HUB_MAP: Record<
   string,
-  { to: '/algebra' | '/calculus' | '/geometry' | '/statistics' | '/matrix'; label: string }
+  { to: '/algebra' | '/calculus' | '/geometry' | '/statistics' | '/matrix' | '/percentage'; label: string }
 > = {
   Algebra: { to: '/algebra', label: 'Algebra Solver' },
   Calculus: { to: '/calculus', label: 'Calculus Solver' },
   Geometry: { to: '/geometry', label: 'Geometry Calculator' },
   Statistics: { to: '/statistics', label: 'Statistics Calculator' },
   Matrix: { to: '/matrix', label: 'Matrix Calculator' },
+  Percentage: { to: '/percentage', label: 'Percentage Calculator' },
 }
 
 const GEOMETRY_SLUG_MAP: Record<string, Shape> = {
@@ -196,8 +198,11 @@ function SolverPageComponent() {
         if (solver.slug === 'system-of-equations-solver') {
           return <EquationSolver initialType="system" />
         }
-        if (solver.slug === 'compound-interest-calculator' || solver.slug === 'simple-interest-calculator') {
+        if (solver.slug === 'compound-interest-calculator') {
           return <FIRECalculator />
+        }
+        if (solver.slug === 'simple-interest-calculator') {
+          return <SimpleInterestCalculator />
         }
         if (solver.slug === 'logarithm-calculator' || solver.slug === 'exponent-calculator') {
           return <ScientificCalculator />

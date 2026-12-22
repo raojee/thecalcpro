@@ -133,6 +133,7 @@ function GeometryPage() {
           {[
             { slug: 'trapezoid-area-calculator', title: 'Trapezoid Area Calculator', sub: 'A = ½(a + b)h, perimeter & midsegment' },
             { slug: 'pyramid-volume-calculator', title: 'Pyramid Volume Calculator', sub: 'V = ⅓Bh step-by-step formula' },
+            { slug: 'cone-volume-calculator', title: 'Cone Volume Calculator', sub: 'V = ⅓πr²h, slant height & area' },
             { slug: 'triangle-area-calculator', title: 'Triangle Area Calculator', sub: "Base-height & Heron's formula" },
             { slug: 'sector-area-calculator', title: 'Circle Sector Area', sub: 'Arc length & sector area' },
             { slug: 'cylinder-volume-calculator', title: 'Cylinder Volume', sub: 'V = πr²h & surface area' },

@@ -445,21 +445,24 @@ export const solversData: SolverConfig[] = [
     formula: 'V = (1/3)πr²h',
     title: 'Cone Volume Calculator',
     subtitle: 'Volume, slant height, and surface area of cones',
-    description: 'Calculate the volume, lateral surface area, and slant height of any right circular cone from radius and height.',
-    overview: 'The Cone Volume Calculator computes V = (1/3)πr²h, lateral surface area L = πrl where l = √(r²+h²) is the slant height, and total surface area SA = πr(r+l). All three geometric properties are shown together with the intermediate slant-height calculation so engineers and students can verify every dimension.',
+    description: 'Free Cone Volume Calculator (V = ⅓πr²h) with Steps. Compute right circular cone volume, slant height l = √(r²+h²), lateral area, and total surface area.',
+    overview: 'The Cone Volume Calculator computes V = (1/3)πr²h, lateral surface area L = πrl where l = √(r²+h²) is the slant height, and total surface area SA = πr(r+l). For example, a cone with radius r = 3 cm and height h = 4 cm has slant height l = √(9 + 16) = 5 cm, volume V = (1/3)π(9)(4) = 12π ≈ 37.70 cm³, lateral area L = 15π ≈ 47.12 cm², and total surface area SA = 24π ≈ 75.40 cm². All dimensions and intermediate steps are shown together for instant verification.',
     intentKeywords: ['cone volume formula step by step', 'slant height of cone calculator', 'lateral surface area cone', 'right circular cone geometry'],
     category: 'Geometry',
     type: 'geometry',
-    keywords: ['cone volume', 'slant height', 'surface area cone', 'geometry solver'],
+    keywords: ['cone volume', 'volume of a cone calculator', 'slant height', 'surface area cone', 'geometry solver'],
     schema: { name: 'TheCalcPro Cone Calculator', description: 'Geometric tool for cone volume, slant height, and surface area.', category: 'GeometryApplication' },
     faqs: [
       { question: 'How do you calculate the volume of a cone?', answer: 'Volume = (1/3)πr²h. A cone holds exactly one-third the volume of a cylinder with the same base radius and height, which is why the 1/3 factor appears in the formula.' },
-      { question: 'What is slant height and how is it found?', answer: 'Slant height l is the distance from the apex to any point on the base circumference, measured along the lateral surface. It is found using the Pythagorean theorem: l = √(r² + h²).' }
+      { question: 'What is slant height and how is it found?', answer: 'Slant height l is the distance from the apex to any point on the base circumference, measured along the lateral surface. It is found using the Pythagorean theorem: l = √(r² + h²).' },
+      { question: 'What is the volume of a cone with radius 3 and height 4?', answer: 'Substitute r = 3 and h = 4 into V = (1/3)πr²h: V = (1/3) × π × 3² × 4 = (1/3) × π × 36 = 12π ≈ 37.70 cubic units. Its slant height is l = √(3² + 4²) = 5 units.' },
+      { question: 'How do you find cone volume from diameter instead of radius?', answer: 'Divide the diameter d by 2 to get the radius (r = d / 2), or use V = (1/12)πd²h directly. For example, a cone with diameter 10 and height 6 has r = 5 and V = (1/3)π(25)(6) = 50π ≈ 157.08.' }
     ],
     steps: [
-      { title: 'Enter Radius & Height', content: 'Provide the base radius r and vertical height h.' },
-      { title: 'Compute Slant Height', content: 'Calculate l = √(r² + h²) as the lateral edge length.' },
-      { title: 'Apply Volume & Area Formulas', content: 'Evaluate V = (1/3)πr²h, L = πrl, and SA = πr(r + l).' }
+      { title: 'Enter Radius & Height', content: 'Provide the base radius r (or half the diameter) and vertical height h.' },
+      { title: 'Compute Slant Height', content: 'Calculate l = √(r² + h²) using the Pythagorean theorem.' },
+      { title: 'Compute Volume', content: 'Evaluate V = (1/3)πr²h — one-third of the enclosing cylinder volume.' },
+      { title: 'Compute Surface Area', content: 'Find lateral area L = πrl and total surface area SA = πr(r + l).' }
     ]
   },
   {
@@ -577,21 +580,24 @@ export const solversData: SolverConfig[] = [
     formula: '∫[a,b] f(x) dx = F(b) − F(a)',
     title: 'Definite Integral Calculator',
     subtitle: 'Evaluate definite integrals with bounds',
-    description: 'Compute the definite integral of a function over a closed interval [a, b] using the Fundamental Theorem of Calculus.',
-    overview: 'The Definite Integral Calculator finds the exact numerical value of ∫[a to b] f(x) dx by first computing the antiderivative F(x) symbolically and then evaluating F(b) − F(a) per the Fundamental Theorem of Calculus. It handles polynomials, trigonometric, exponential, and logarithmic integrands, shows the antiderivative before substitution, and interprets the result geometrically as the net signed area under the curve.',
+    description: 'Free Definite Integral Calculator with Bounds [a, b] and Steps. Evaluate ∫f(x)dx using the Fundamental Theorem of Calculus F(b) − F(a) and find area under curves.',
+    overview: 'The Definite Integral Calculator evaluates ∫[a to b] f(x) dx by computing the antiderivative F(x) and evaluating F(b) − F(a) per the Fundamental Theorem of Calculus. For example, ∫[0 to 2] (3x² + 2) dx has antiderivative F(x) = x³ + 2x, giving F(2) − F(0) = (8 + 4) − 0 = 12. It handles polynomials, trigonometric, exponential, and logarithmic integrands and interprets the result as net signed area under the curve.',
     intentKeywords: ['definite integral calculator with steps', 'fundamental theorem of calculus solver', 'evaluate integral from a to b', 'area under curve calculator'],
     category: 'Calculus',
     type: 'calculus',
-    keywords: ['definite integral', 'area under curve', 'calculus solver', 'fundamental theorem'],
+    keywords: ['definite integral', 'definite integral calculator with bounds', 'area under curve', 'calculus solver', 'fundamental theorem'],
     schema: { name: 'TheCalcPro Definite Integral Engine', description: 'Calculus tool for evaluating definite integrals using the Fundamental Theorem.', category: 'CalculusApplication' },
     faqs: [
-      { question: 'How do you evaluate a definite integral?', answer: 'Find the antiderivative F(x) of the integrand f(x), then substitute the upper and lower bounds: the answer is F(b) − F(a). This is the First Fundamental Theorem of Calculus and converts the continuous summation into a simple subtraction.' },
-      { question: 'What does a definite integral represent geometrically?', answer: 'It represents the net signed area between the function and the x-axis over [a, b]. Regions above the x-axis contribute positive area; regions below contribute negative area. If the function crosses the x-axis, the integral may be smaller than the total enclosed area.' }
+      { question: 'How do you evaluate a definite integral?', answer: 'Find the antiderivative F(x) of the integrand f(x), then substitute the upper and lower bounds: the answer is F(b) − F(a). This is the First Fundamental Theorem of Calculus and converts continuous summation into exact subtraction.' },
+      { question: 'What does a definite integral represent geometrically?', answer: 'It represents the net signed area between the function and the x-axis over [a, b]. Regions above the x-axis contribute positive area; regions below contribute negative area.' },
+      { question: 'What is the definite integral of x² from 0 to 3?', answer: 'The antiderivative of x² is F(x) = x³/3. Evaluating from 0 to 3 gives F(3) − F(0) = 27/3 − 0 = 9.' },
+      { question: 'What happens when the upper and lower bounds are swapped or equal?', answer: 'If a = b, the definite integral is always 0 because the interval has zero width. Swapping bounds negates the integral: ∫[b,a] f(x)dx = −∫[a,b] f(x)dx.' }
     ],
     steps: [
-      { title: 'Enter Function & Bounds', content: 'Input f(x) and the integration limits a and b.' },
-      { title: 'Find Antiderivative', content: 'Compute F(x) = ∫f(x) dx symbolically, showing the integration rule applied.' },
-      { title: 'Evaluate F(b) − F(a)', content: 'Substitute the bounds and simplify to produce the definite integral value.' }
+      { title: 'Enter Function & Bounds', content: 'Input f(x) along with lower bound a and upper bound b.' },
+      { title: 'Find Antiderivative', content: 'Compute F(x) = ∫f(x) dx using power, trig, or exponential rules.' },
+      { title: 'Substitute Bounds', content: 'Evaluate F(b) and F(a) at the endpoints of the interval.' },
+      { title: 'Subtract F(b) − F(a)', content: 'Take the difference F(b) − F(a) to obtain the net signed area.' }
     ]
   },
   {
@@ -599,21 +605,24 @@ export const solversData: SolverConfig[] = [
     formula: '% Diff = |A − B| / ((A + B) / 2) × 100%',
     title: 'Percentage Difference Calculator',
     subtitle: 'Find the % difference between two values',
-    description: 'Calculate the absolute percentage difference between two numbers and distinguish it from percentage change.',
-    overview: 'The Percentage Difference Calculator computes |V1 − V2| / ((V1 + V2) / 2) × 100%, using the average of the two values as the reference base. This symmetric formula is the correct choice when neither value is definitively the "original" — unlike percentage change which divides by a specific starting value. The engine also displays percentage change (V2−V1)/V1×100% alongside the difference so you can compare both metrics at once.',
+    description: 'Free Percentage Difference Calculator with Steps. Compute symmetric |A − B| / ((A + B)/2) × 100% between two numbers and compare with percentage change.',
+    overview: 'The Percentage Difference Calculator computes |V1 − V2| / ((V1 + V2) / 2) × 100%, using the average of the two values as a neutral reference base. For example, comparing 40 and 60 gives |40 − 60| / ((40 + 60)/2) × 100% = 20 / 50 × 100% = 40% regardless of order. Unlike percentage change—which depends on which number is "old"—percentage difference is symmetric and ideal for comparing two independent measurements.',
     intentKeywords: ['percentage difference vs percentage change', 'symmetric percent difference formula', 'difference between two numbers as percentage', 'percent difference calculator'],
-    category: 'Algebra',
+    category: 'Percentage',
     type: 'algebra',
-    keywords: ['percentage difference', 'percent change', 'ratio calculator', 'math tool'],
+    keywords: ['percentage difference', 'percentage difference calculator', 'percent change', 'ratio calculator', 'math tool'],
     schema: { name: 'TheCalcPro Percentage Difference Tool', description: 'Calculator for symmetric percentage difference and percentage change.', category: 'AlgebraicApplication' },
     faqs: [
-      { question: 'What is the formula for percentage difference?', answer: 'Percentage Difference = |V1 − V2| / ((V1 + V2) / 2) × 100%. The denominator uses the mean of both values as a neutral reference, making the result the same regardless of which value you label V1 or V2.' },
-      { question: 'How is percentage difference different from percentage change?', answer: 'Percentage change = (New − Old) / Old × 100% and is directional — it depends on which value is "old". Percentage difference is symmetric and used when comparing two values without a clear before/after relationship, such as two experimental measurements.' }
+      { question: 'What is the formula for percentage difference?', answer: 'Percentage Difference = |V1 − V2| / ((V1 + V2) / 2) × 100%. The denominator uses the mean of both values as a neutral reference, making the result identical regardless of which value you label V1 or V2.' },
+      { question: 'How is percentage difference different from percentage change?', answer: 'Percentage change = (New − Old) / Old × 100% and is directional — it depends on which value is "old". Percentage difference is symmetric and used when comparing two values without a clear before/after relationship.' },
+      { question: 'What is the percentage difference between 40 and 60?', answer: 'Absolute difference = |40 − 60| = 20. Average = (40 + 60) / 2 = 50. Percentage difference = (20 / 50) × 100% = 40%. By contrast, percentage change from 40 to 60 is +50%.' },
+      { question: 'Can percentage difference be negative?', answer: 'No. Because the numerator uses the absolute value |V1 − V2|, percentage difference is always 0% or positive (for positive inputs).' }
     ],
     steps: [
-      { title: 'Enter Both Values', content: 'Input V1 and V2 — the order does not affect percentage difference.' },
+      { title: 'Enter Both Values', content: 'Input V1 and V2 — order does not affect percentage difference.' },
       { title: 'Compute Absolute Difference', content: 'Calculate |V1 − V2| as the numerator.' },
-      { title: 'Divide by Average & Scale', content: 'Divide by (V1+V2)/2 and multiply by 100 to express as a percentage.' }
+      { title: 'Find the Average Base', content: 'Compute the midpoint (V1 + V2) / 2 as the symmetric denominator.' },
+      { title: 'Divide & Multiply by 100', content: 'Compute (|V1 − V2| ÷ Average) × 100% and compare with % change.' }
     ]
   },
   {
@@ -753,21 +762,24 @@ export const solversData: SolverConfig[] = [
     formula: 'lim(x→c) f(x) = L',
     title: 'Limit Calculator',
     subtitle: 'Evaluate limits as x approaches any value or infinity',
-    description: 'Compute one-sided and two-sided limits, detect indeterminate forms, and apply L\'Hôpital\'s rule automatically.',
-    overview: 'The Limit Calculator evaluates lim(x→c) f(x) by first attempting direct substitution. When that produces an indeterminate form (0/0, ∞/∞, 0·∞, etc.), the engine automatically applies L\'Hôpital\'s Rule — differentiating numerator and denominator separately and re-evaluating. It also handles limits at infinity by identifying the dominant term and applying asymptotic simplification.',
+    description: 'Free Limit Calculator with Steps: evaluate lim(x→c) f(x) as x approaches any number or ∞, resolve 0/0 indeterminate forms, and apply L\'Hôpital\'s Rule.',
+    overview: 'The Limit Calculator evaluates lim(x→c) f(x) by first testing direct substitution. When substitution yields an indeterminate form (0/0 or ∞/∞), it resolves the limit via algebraic factoring or L\'Hôpital\'s Rule. Classic examples: lim(x→2) (x² − 4)/(x − 2) simplifies to x + 2 = 4, and lim(x→0) sin(x)/x = 1. For limits at infinity (x→∞), divide by the highest power of x in the denominator to find horizontal asymptotes.',
     intentKeywords: ['limit calculator step by step', "L'Hopital rule calculator", 'limit as x approaches infinity', 'indeterminate form 0 over 0 solver'],
     category: 'Calculus',
     type: 'calculus',
-    keywords: ['limit calculator', "L'Hopital rule", 'calculus limits', 'infinity limit'],
+    keywords: ['limit calculator', 'calculus limit solver', "L'Hopital rule", 'calculus limits', 'infinity limit', '0/0 indeterminate form'],
     schema: { name: "TheCalcPro Limit Engine", description: "Calculus limit solver with L'Hôpital's Rule and asymptotic analysis.", category: 'CalculusApplication' },
     faqs: [
-      { question: "When is L'Hôpital's Rule applied?", answer: "L'Hôpital's Rule applies when a limit produces an indeterminate form 0/0 or ±∞/∞ after direct substitution. The rule states that lim f(x)/g(x) = lim f'(x)/g'(x), provided the derivatives exist and the new limit is determinate. It may be applied repeatedly if the result remains indeterminate." },
-      { question: 'How do you find the limit as x approaches infinity?', answer: 'For rational functions, divide every term by the highest power of x in the denominator. Terms with x in the denominator vanish as x→∞, leaving only the ratio of leading coefficients. For other functions, identify the dominant term and apply known limits like lim(1/x)=0 or lim(eˣ/xⁿ)=∞.' }
+      { question: "When is L'Hôpital's Rule applied?", answer: "L'Hôpital's Rule applies when a limit produces an indeterminate form 0/0 or ±∞/∞ after direct substitution. It states that lim f(x)/g(x) = lim f'(x)/g'(x), provided the derivatives exist and the new limit is determinate." },
+      { question: 'How do you find the limit as x approaches infinity?', answer: 'For rational functions, divide every term by the highest power of x in the denominator. Terms with x in the denominator vanish as x→∞, leaving only the ratio of leading coefficients.' },
+      { question: 'What is lim(x→2) (x² − 4) / (x − 2)?', answer: 'Direct substitution gives 0/0. Factoring the numerator as (x − 2)(x + 2) cancels (x − 2), leaving lim(x→2) (x + 2) = 4.' },
+      { question: 'What is the difference between a one-sided and two-sided limit?', answer: 'A two-sided limit lim(x→c) f(x) exists only when both the left-hand limit (x→c⁻) and right-hand limit (x→c⁺) exist and are equal. If they differ (such as a jump discontinuity), the two-sided limit does not exist (DNE).' }
     ],
     steps: [
-      { title: 'Enter Function & Point', content: 'Input f(x) and the limit point c (or ∞, −∞).' },
-      { title: 'Try Direct Substitution', content: 'Substitute x = c; if determinate, return the result immediately.' },
-      { title: "Apply L'Hôpital or Simplify", content: 'For indeterminate forms, differentiate or algebraically simplify, then re-evaluate.' }
+      { title: 'Enter Function & Target', content: 'Input f(x) and the limit point c (finite value, ∞, or −∞).' },
+      { title: 'Try Direct Substitution', content: 'Evaluate f(c); if finite and defined, that value is the limit.' },
+      { title: 'Factor or Rationalize', content: 'Cancel common factors or multiply by conjugates to clear 0/0 forms.' },
+      { title: "Apply L'Hôpital or Asymptotics", content: 'Differentiate numerator/denominator for 0/0 or ∞/∞, or compare leading terms as x→∞.' }
     ]
   },
   {
@@ -797,21 +809,24 @@ export const solversData: SolverConfig[] = [
     formula: 'I = P × r × t',
     title: 'Simple Interest Calculator',
     subtitle: 'Compute interest, final amount, rate, or time',
-    description: 'Solve for any variable in the simple interest formula I = Prt — find interest earned, principal, rate, or duration.',
-    overview: 'The Simple Interest Calculator solves any variable in I = P × r × t, where I is interest earned, P is the principal, r is the annual rate, and t is time in years. Enter any three values and the solver algebraically rearranges the formula to find the missing fourth. It also shows the total amount A = P + I and compares it with compound interest at the same rate to illustrate the compounding premium.',
+    description: 'Free Simple Interest Calculator (I = P × r × t). Solve for interest earned, total amount A = P + I, principal, annual rate, or time in years with step-by-step math.',
+    overview: 'The Simple Interest Calculator solves for any unknown in I = P × r × t, where I is interest earned, P is principal, r is the annual interest rate, and t is time in years. For example, $5,000 invested at 5% simple interest for 3 years earns I = 5000 × 0.05 × 3 = $750 for a total of $5,750. Switch modes to solve for P, r, or t and compare simple interest against annual compound interest.',
     intentKeywords: ['simple interest formula calculator', 'I equals P r t solver', 'find principal from interest', 'simple vs compound interest comparison'],
     category: 'Algebra',
     type: 'algebra',
-    keywords: ['simple interest', 'interest formula', 'financial math', 'principal rate time'],
+    keywords: ['simple interest', 'simple interest calculator', 'I = Prt', 'interest formula', 'financial math', 'principal rate time'],
     schema: { name: 'TheCalcPro Simple Interest Tool', description: 'Simple interest solver for any variable in I = Prt.', category: 'FinanceApplication' },
     faqs: [
-      { question: 'What is the simple interest formula?', answer: 'I = P × r × t, where P is the principal (starting amount), r is the annual interest rate expressed as a decimal, and t is the time in years. The total amount after the period is A = P + I = P(1 + rt).' },
-      { question: 'How do I find the interest rate if I know the other values?', answer: 'Rearrange I = Prt to r = I / (P × t). For example, if $500 earns $75 over 3 years, r = 75 / (500 × 3) = 0.05 = 5% per year.' }
+      { question: 'What is the simple interest formula?', answer: 'I = P × r × t, where P is the principal (starting amount), r is the annual interest rate expressed as a decimal (e.g., 5% = 0.05), and t is the time in years. Total amount is A = P + I = P(1 + rt).' },
+      { question: 'How do I find the interest rate if I know the other values?', answer: 'Rearrange I = Prt to r = I / (P × t). For example, if $500 earns $75 over 3 years, r = 75 / (500 × 3) = 0.05 = 5% per year.' },
+      { question: 'How do you calculate simple interest for months or days?', answer: 'Convert the time period into years before multiplying: for months divide by 12 (t = months / 12), and for days divide by 365 (t = days / 365). For example, 6 months is t = 0.5 years.' },
+      { question: 'What is the difference between simple and compound interest?', answer: 'Simple interest is calculated only on the original principal P every year. Compound interest calculates interest on the principal plus previously accumulated interest: A = P(1 + r)^t, which grows faster over multi-year periods.' }
     ],
     steps: [
-      { title: 'Identify Known Variables', content: 'Determine which three of P, r, t, I are known.' },
-      { title: 'Rearrange Formula', content: 'Algebraically isolate the unknown variable from I = Prt.' },
-      { title: 'Compute & Compare', content: 'Output the result and show A = P + I alongside compound equivalent.' }
+      { title: 'Choose Target Variable', content: 'Select whether to solve for Interest (I), Principal (P), Rate (r), or Time (t).' },
+      { title: 'Enter Known Values', content: 'Provide the remaining three parameters (convert months to years if needed).' },
+      { title: 'Rearrange & Evaluate I = Prt', content: 'Compute the unknown directly and display total amount A = P + I.' },
+      { title: 'Compare With Compounding', content: 'Review the annual compound interest equivalent to see the compounding difference.' }
     ]
   },
   {
@@ -932,21 +947,24 @@ export const solversData: SolverConfig[] = [
     formula: '∂f/∂x = lim(h→0) [f(x+h, y) − f(x, y)] / h',
     title: 'Partial Derivative Calculator',
     subtitle: 'Compute partial derivatives of multivariable functions',
-    description: 'Find the first and second-order partial derivatives of functions with two or more variables, treating other variables as constants.',
-    overview: 'The Partial Derivative Calculator evaluates ∂f/∂x and ∂f/∂y for multivariable functions. It works by applying standard differentiation rules to the target variable while treating all other variables as constants. The engine supports mixed partial derivatives (∂²f/∂x∂y) and demonstrates Clairaut\'s theorem where applicable, displaying the step-by-step application of the chain, product, and quotient rules in a multivariable context.',
+    description: 'Free Partial Derivative Calculator with Steps. Find ∂f/∂x, ∂f/∂y, and mixed second-order partials of multivariable functions by holding other variables constant.',
+    overview: 'The Partial Derivative Calculator helps compute ∂f/∂x and ∂f/∂y for multivariable functions by applying standard differentiation rules to the active variable while treating every other variable as a constant. For example, for f(x, y) = x³y + 4x − y², holding y constant gives ∂f/∂x = 3x²y + 4, while holding x constant gives ∂f/∂y = x³ − 2y. It also supports mixed partials (∂²f/∂x∂y) and Clairaut\'s theorem.',
     intentKeywords: ['partial derivative calculator with steps', 'multivariable calculus derivative', 'second order partial derivative', 'gradient calculator'],
     category: 'Calculus',
     type: 'calculus',
-    keywords: ['partial derivative', 'multivariable calculus', 'differentiation', 'gradient'],
+    keywords: ['partial derivative', 'partial derivative calculator', 'multivariable calculus', 'differentiation', 'gradient'],
     schema: { name: 'TheCalcPro Partial Derivative Engine', description: 'Calculus tool for finding partial derivatives of multivariable functions.', category: 'CalculusApplication' },
     faqs: [
-      { question: 'How do you take a partial derivative?', answer: 'To take a partial derivative with respect to a specific variable (like x), you differentiate the function using normal rules while treating all other variables (like y and z) as if they were constant numbers.' },
-      { question: 'What are mixed partial derivatives?', answer: 'A mixed partial derivative is a second-order (or higher) derivative taken with respect to two different variables sequentially, such as differentiating by x, then by y. By Clairaut\'s theorem, under continuous conditions, the order does not matter: ∂²f/∂x∂y = ∂²f/∂y∂x.' }
+      { question: 'How do you take a partial derivative?', answer: 'To take a partial derivative with respect to x (written ∂f/∂x), differentiate using standard single-variable rules while treating all other variables (such as y and z) as constants.' },
+      { question: 'What are mixed partial derivatives?', answer: 'A mixed partial derivative is a second-order derivative taken with respect to two different variables sequentially, such as ∂²f/∂x∂y. By Clairaut\'s theorem, when second partials are continuous, ∂²f/∂x∂y = ∂²f/∂y∂x.' },
+      { question: 'What is the partial derivative of x²y³ with respect to x?', answer: 'Treating y³ as a constant coefficient, differentiate x² to get 2x: ∂/∂x(x²y³) = 2xy³. With respect to y, treating x² as constant gives ∂/∂y(x²y³) = 3x²y².' },
+      { question: 'How do partial derivatives form the gradient vector?', answer: 'For f(x, y, z), the gradient ∇f is the vector of all first-order partial derivatives: ∇f = ⟨∂f/∂x, ∂f/∂y, ∂f/∂z⟩, pointing in the direction of steepest ascent.' }
     ],
     steps: [
-      { title: 'Input Function', content: 'Enter the multivariable function f(x, y).' },
-      { title: 'Select Variable', content: 'Choose which variable to differentiate with respect to.' },
-      { title: 'Differentiate', content: 'Apply differentiation rules while holding other variables constant.' }
+      { title: 'Write Multivariable Function', content: 'Identify the expression f(x, y) and target variable (x or y).' },
+      { title: 'Hold Other Variables Constant', content: 'Treat every non-target variable like a fixed numerical coefficient.' },
+      { title: 'Apply Differentiation Rules', content: 'Differentiate term-by-term using power, product, quotient, and chain rules.' },
+      { title: 'Compute Higher or Mixed Partials', content: 'Repeat with respect to x or y to obtain ∂²f/∂x² or ∂²f/∂x∂y.' }
     ]
   },
   {
@@ -1090,21 +1108,24 @@ export const solversData: SolverConfig[] = [
     formula: 'P(x) / Q(x) = R(x) / S(x),  Q(x), S(x) ≠ 0',
     title: 'Rational Equation Solver',
     subtitle: 'Solve equations containing fractions with variables',
-    description: 'Solve rational equations by finding the least common denominator, eliminating fractions, and checking for extraneous solutions.',
-    overview: 'The Rational Equation Solver tackles algebraic equations where variables appear in the denominators of fractions. The engine first identifies the restricted values where the denominator is zero. It then finds the Least Common Denominator (LCD), multiplies all terms by the LCD to clear the fractions, solves the resulting polynomial equation, and finally verifies the answers against the restricted values to discard any extraneous solutions.',
+    description: 'Free Rational Equation Solver with Steps. Clear algebraic fractions using the Least Common Denominator (LCD) and check for extraneous solutions.',
+    overview: 'The Rational Equation Solver handles algebraic equations with variables in the denominator. First it identifies domain restrictions where any denominator equals zero. Next it multiplies every term by the Least Common Denominator (LCD) to clear fractions, solves the resulting linear or quadratic equation, and discards extraneous roots. Example: solving 1/x + 1/(x+2) = 1/3 (x ≠ 0, −2) clears denominators via LCD = 3x(x+2) to give x² − 4x − 6 = 0.',
     intentKeywords: ['solve rational equations calculator with steps', 'find extraneous solutions rational equation', 'multiply by least common denominator calculator', 'equations with fractions solver'],
     category: 'Algebra',
     type: 'algebra',
-    keywords: ['rational equations', 'algebra solver', 'extraneous solutions', 'least common denominator'],
+    keywords: ['rational equations', 'rational equation solver', 'algebra solver', 'extraneous solutions', 'least common denominator'],
     schema: { name: 'TheCalcPro Rational Equations Tool', description: 'Algebraic solver for equations with algebraic fractions.', category: 'AlgebraicApplication' },
     faqs: [
-      { question: 'How do you solve a rational equation?', answer: 'First, find the common denominator for all fractions. Multiply every term in the equation by this denominator to eliminate all fractions. Solve the resulting equation, but always check your final answers to ensure they don\'t make any original denominator equal to zero.' },
-      { question: 'What is an extraneous solution?', answer: 'An extraneous solution is a number obtained from solving the modified equation that is not a valid solution to the original equation because it causes division by zero.' }
+      { question: 'How do you solve a rational equation?', answer: 'Find the Least Common Denominator (LCD) of all fractions, multiply every term by the LCD to eliminate denominators, solve the resulting polynomial equation, and verify that none of the solutions make an original denominator zero.' },
+      { question: 'What is an extraneous solution?', answer: 'An extraneous solution is a candidate root produced by clearing denominators that makes at least one original denominator equal to zero, causing undefined division by zero.' },
+      { question: 'Example: How do you solve 2/x + 1 = 3/x?', answer: 'Note restriction x ≠ 0. Multiply every term by the LCD (x) to get 2 + x = 3, which gives x = 1. Since 1 ≠ 0, x = 1 is a valid solution.' },
+      { question: 'When can you cross-multiply a rational equation?', answer: 'Cross-multiplication (a/b = c/d → ad = bc) only works when there is a single fraction on each side of the equals sign. When multiple fractions are added or subtracted on one side, multiply every term by the LCD instead.' }
     ],
     steps: [
-      { title: 'Find Restricted Values', content: 'Identify values of the variable that make any denominator zero.' },
-      { title: 'Multiply by LCD', content: 'Find the Least Common Denominator and multiply the entire equation by it.' },
-      { title: 'Solve and Verify', content: 'Solve the cleared equation and eliminate any extraneous solutions.' }
+      { title: 'Find Restricted Values', content: 'Set each denominator equal to zero to identify excluded domain values.' },
+      { title: 'Find & Multiply by LCD', content: 'Compute the Least Common Denominator and multiply all terms to clear fractions.' },
+      { title: 'Solve Resulting Equation', content: 'Solve the simplified linear or quadratic equation for x.' },
+      { title: 'Discard Extraneous Roots', content: 'Substitute roots back and reject any value that causes division by zero.' }
     ]
   },
   {

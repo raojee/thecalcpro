@@ -126,7 +126,9 @@ function AlgebraPage() {
             { slug: 'linear-equation-solver', title: 'Linear Equation Solver', sub: 'Solve ax + b = c step by step' },
             { slug: 'quadratic-equation-solver', title: 'Quadratic Equation Solver', sub: 'Roots via quadratic formula' },
             { slug: 'quadratic-discriminant-calculator', title: 'Discriminant Calculator', sub: 'Nature of roots: D = b² − 4ac' },
+            { slug: 'rational-equation-solver', title: 'Rational Equation Solver', sub: 'LCD & extraneous solution checks' },
             { slug: 'system-of-equations-solver', title: 'System of Equations', sub: 'Solve 2×2 & 3×3 systems' },
+            { slug: 'simple-interest-calculator', title: 'Simple Interest Calculator', sub: 'Solve I = P × r × t step by step' },
             { slug: 'exponent-calculator', title: 'Exponent Calculator', sub: 'Powers, negative & fractional' },
           ].map(item => (
             <Link

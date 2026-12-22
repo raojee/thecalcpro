@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import PercentageCalculator from '../components/PercentageCalculator'
 import FAQSection from '../components/ui/FAQSection'
 
@@ -113,6 +113,34 @@ function PercentagePage() {
         </p>
       </div>
       <PercentageCalculator />
+
+      {/* Percentage Topic Cluster Links */}
+      <section aria-label="Related Percentage Calculators" className="mt-12">
+        <h2 className="text-lg font-bold mb-3" style={{ color: 'var(--text-primary)' }}>
+          Specialized Percentage Calculators
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {[
+            { slug: 'percentage-difference-calculator', title: 'Percentage Difference Calculator', sub: 'Symmetric % difference: |A − B| / ((A + B)/2) × 100%' },
+            { slug: 'percentage-change-calculator', title: 'Percentage Change Calculator', sub: 'Percentage increase & decrease from old to new' },
+          ].map(item => (
+            <Link
+              key={item.slug}
+              to="/solvers/$slug"
+              params={{ slug: item.slug }}
+              className="p-3.5 rounded-xl border transition-all hover:border-amber/40 group"
+              style={{ background: 'var(--bg-surface)', borderColor: 'var(--border)' }}
+            >
+              <div className="text-sm font-semibold group-hover:text-amber transition-colors" style={{ color: 'var(--text-primary)' }}>
+                {item.title}
+              </div>
+              <div className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                {item.sub}
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* SEO Content Article */}
       <article className="mt-16 space-y-6" style={{ color: 'var(--text-secondary)' }}>
